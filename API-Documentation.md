@@ -60,7 +60,7 @@ response:
 
 ##### POST /v1/nodes/delete
 
-    curl -X POST -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" https://iot.yuzhe.me/v1/nodes/delete
+    curl -H "Authorization: token StiLU1g5SNfQYWQLKpB7uMuE4l2uQuamKMBsIW1RGgA" https://iot.yuzhe.me/v1/nodes/delete -d "node_sn=bac0df2d1b01b32c8ad3a0efbfc31c5f"
 
 response:
 
