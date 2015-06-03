@@ -7,8 +7,8 @@ There're two kinds of tokens: user token and node token.
 The /node/* API calls need node token specified.
 
 ##### Authorization method
-  * with query string: xxxx/xxxx?access_token=<your token here>
-  * with "Authorization" header: Authorization: token <your token here>
+  * with query string: xxxx/xxxx?access_token=[your token here]
+  * with "Authorization" header: Authorization: token [your token here]
 
 ##### Post body
 
