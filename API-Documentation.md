@@ -121,6 +121,7 @@ response:
 Write or set the value to a specified property of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
 
 Note: Get to know the type of arguments with .well-known API output
+
 Note2: Only this API supports application/json post body.
 
     curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "{\"f\":10.5}" https://iot.yuzhe.me/v1/node/Grove_Example1/float_value
