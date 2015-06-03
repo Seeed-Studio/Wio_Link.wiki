@@ -70,7 +70,7 @@ We need the API calls ssl security enhenced. Apache's https support is productio
 
 Please refer to this web page for detailed guide: https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate-on-apache-for-ubuntu-14-04
 
-## 5.2 Enable reverse-proxy
+## 5.2 Enable reverse-proxy for https
 
 Add the following line to /etc/apache2/sites-available/default-ssl.conf:
 
@@ -85,6 +85,23 @@ Add the following line to /etc/apache2/sites-available/default-ssl.conf:
 
                 ProxyPass /v1 http://127.0.0.1:8080/v1
                 ProxyPassReverse /v1 http://127.0.0.1:8080/v1
+
+Save and restart the apache server: sudo service apache2 restart
+
+## 5.3 Enable reverse-proxy for http (ota binary download)
+
+Add the following line to /etc/apache2/sites-available/000-default.conf:
+
+        ......
+        ProxyRequests Off
+        ProxyPreserveHost On
+        <Proxy *>
+                    Order deny,allow
+                    Allow from all
+        </Proxy>
+
+        ProxyPass /v1/ota/bin http://127.0.0.1:8080/v1/ota/bin
+        ProxyPassReverse /v1/ota/bin http://127.0.0.1:8080/v1/ota/bin
 
 Save and restart the apache server: sudo service apache2 restart
 
