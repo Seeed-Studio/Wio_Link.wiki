@@ -65,3 +65,71 @@ response:
 response:
 
     {"status": 200, "msg": "Node deleted"}
+
+### Grove driver scanning APIs
+
+##### GET /v1/scan/drivers
+
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"  https://iot.yuzhe.me/v1/scan/drivers
+
+response:
+
+    The contents of database.json as showed 
+
+##### GET /v1/scan/status
+
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"  https://iot.yuzhe.me/v1/scan/status
+
+response:
+
+    {"status":"OK", "msg":"scanned 1 grove drivers at 2015-05-30 00:25:30.229032"}
+
+or
+
+    {"status":"Failed", "msg":"Fail cause"}
+
+### Node property call APIs
+
+##### GET /v1/node/.well-known
+
+".well-known" API prints all the available resources on that node.
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/.well-known
+
+response:
+
+    {"status": 200, "msg": ["GET /v1/Grove_Example1/temp -> int : temp", "GET /v1/Grove_Example1/uint8_value -> uint8_t : value", "GET /v1/Grove_Example1/with_arg/int_arg -> float : cx, float : cy, float : cz, int : degree", "GET /v1/Grove_Example1/compass -> float : cx, float : cy, float : cz, int : degree", "GET /v1/Grove_Example1/acc -> float : ax, float : ay, float : az", "GET /v1/Grove_Example1/humidity -> float : humidity", "POST /v1/Grove_Example1/multi_value/int_a/float_b/uint32_t_c", "POST /v1/Grove_Example1/acc_mode/uint8_t_mode", "POST /v1/Grove_Example1/float_value/float_f"]}
+
+##### GET /v1/node/Grove_Instance_name/Property/[Arg1[/arg2]]
+
+Read a specified property of a specified grove instance on that node, returns the json expression of the property.
+
+Note: Get to know the type of arguments with .well-known API output
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/Grove_Example1/temp
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/Grove_Example1/with_arg/90
+
+response:
+
+    {"status": 200, "msg": {"temp": 30}}
+
+    {"status": 200, "msg": {"cz": 78.0, "cy": 45.6, "cx": 12.3, "degree": 90}}
+
+##### POST /v1/node/Grove_Instance_name/Property/Arg1[/arg2]
+
+Write or set the value to a specified property of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
+
+Note: Get to know the type of arguments with .well-known API output
+Note2: Only this API supports application/json post body.
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "{\"f\":10.5}" https://iot.yuzhe.me/v1/node/Grove_Example1/float_value
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "a=10&b=10.5&c=445566" https://iot.yuzhe.me/v1/node/Grove_Example1/multi_value
+
+
+response:
+
+    {"status": 200, "msg": "OK"}
+
+    {"status": 200, "msg": "Failed"}
