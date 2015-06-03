@@ -15,3 +15,13 @@ Then save the file, logout and login, test if the PATH is set correctly by input
     
     xtensa-lx106-elf-gcc -v
 
+# 2. Python modules required
+
+    pip install tornado
+    pip install PyJWT
+    pip install pycrypto
+
+note: if you get error that "Python.h" not found, install the python-dev with:
+
+    apt-get install python-dev
+
