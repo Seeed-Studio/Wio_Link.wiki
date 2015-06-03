@@ -2,7 +2,7 @@
 
 Download the precompiled toolchain at the url showed at this page: http://arduino.esp8266.com/package_esp8266com_index.json
 
-e.g. Ubuntu 12.04
+e.g. Ubuntu 12.04 (so as the following steps)
 
     cd /opt
     wget http://arduino.esp8266.com/linux64-xtensa-lx106-elf-gb404fb9.tar.gz
@@ -62,3 +62,41 @@ Start the process by:
   
     sudo supervisorctl start esp8266
 
+# 5. Apache as the front-end portal
+
+We need the API calls ssl security enhenced. Apache's https support is production verified. Also, Apache is mostly default installed at linux servers, and port 80 is used by apache. So if we want to the APIs exposed to the standard 80/443 port, We need apache to be the reverse-proxy for server.py.
+
+## 5.1 Enable SSL for apache
+
+Please refer to this web page for detailed guide: https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate-on-apache-for-ubuntu-14-04
+
+## 5.2 Enable reverse-proxy
+
+Add the following line to /etc/apache2/sites-available/default-ssl.conf:
+
+                BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
+
+                ProxyRequests Off
+                ProxyPreserveHost On
+                <Proxy *>
+                         Order deny,allow
+                        Allow from all
+                </Proxy>
+
+                ProxyPass /v1 http://127.0.0.1:8080/v1
+                ProxyPassReverse /v1 http://127.0.0.1:8080/v1
+
+Save and restart the apache server: sudo service apache2 restart
+
+# 6. Block 8080 port
+
+At last we need blocking the HTTP accesses to 8080 port which bypassed the reverse-proxy.
+
+Install the firewall and configure the blocking rules:
+
+    apt-get install ufw
+    ufw default allow    #take care about this, you need run this before ufw enable, or you'll get lost control of your server because the ssh connection port is blocked too
+    ufw deny 8080
+    ufw enable
+    ufw status
+    supervisorctl restart esp8266    #the firewall rules take effect only after restart of server.py
