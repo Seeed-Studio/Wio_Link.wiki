@@ -116,7 +116,7 @@ response:
 
     {"status": 200, "msg": {"cz": 78.0, "cy": 45.6, "cx": 12.3, "degree": 90}}
 
-##### POST /v1/node/Grove_Instance_name/Property/Arg1[/arg2]
+##### POST /v1/node/Grove_Instance_name/Property/
 
 Write or set the value to a specified property of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
 
