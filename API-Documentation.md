@@ -142,3 +142,23 @@ response:
     {"status": 200, "msg": "OK"}
 
     {"status": 200, "msg": "Failed"}
+    
+    
+### Node Event API (use Websocket)
+If you want to get the node event at any time, you should open a websocket in the client's background. After, send the Node Key to complete the handshake. Like this:
+```javascript
+    <script>    
+    var ws = new WebSocket'wss://iot.yuzhe.me/v1/nodes/event');
+    ws.onopen = function() {
+        ws.send("d6d68b4b6b43f213569f5832dd8277b2");
+    };
+    ws.onmessage = function (evt) {
+        alert(evt.data);
+    };
+    </script>
+```
+Then, the `onmessage` will get event data when node post it.
+
+The event data format like this:
+
+	{'event_name_here': 'event_data_here'}
