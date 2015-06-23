@@ -18,7 +18,7 @@ Arguments in post body must be specified in application/x-www-form-urlencoded fo
 
 ##### POST /v1/user/create
 
-    curl -d email=aaa@seeedstudio.com -d password=pwd000 https://iot.yuzhe.me/v1/user/create
+    curl -d email=[email here] -d password=[password here] https://iot.yuzhe.me/v1/user/create
 
 response:
 
@@ -26,7 +26,7 @@ response:
 
 ##### POST /v1/user/changepassword
 
-    curl -d password=newpasswd https://iot.yuzhe.me/v1/user/changepassword?access_token=9L0_ofzPHnan91UQbtcCS4KzCI8BGQk6-OgMOtmnI3Q
+    curl -d password=[new password here] https://iot.yuzhe.me/v1/user/changepassword?access_token=9L0_ofzPHnan91UQbtcCS4KzCI8BGQk6-OgMOtmnI3Q
 
 response:
 
@@ -34,7 +34,7 @@ response:
 
 ##### POST /v1/user/login
 
-    curl -d email=aaa@aaa.com -d password=aaa https://iot.yuzhe.me/v1/user/login
+    curl -d email=[email here] -d password=[password here] https://iot.yuzhe.me/v1/user/login
 
 response:
 
