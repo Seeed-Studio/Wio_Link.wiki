@@ -110,7 +110,7 @@ response:
 {"status": 200, "msg": ["GET /v1/node/GroveAccMMA7660/accelerometer -> float: *ax, float: *ay, float: *az", "GET /v1/node/Grove_Example1/with_arg/int_arg -> float: *cx, float: *cy, float: *cz, int: *degree", "POST /v1/node/Grove_Example1/float_value <- float f", "HasEvent Grove_Example1", "POST /v1/node/Grove_Gyro_ITG3200/zerocalibrate <- void"]}
 ```
 
-The items on the right of the right arrow "->" are the properties that you can read via that API call, while the items on the right of the left arrow "<-" are the values that you can write that method/action.
+The items on the right of the right arrow "->" are the properties that you can read via that API call, while the items on the right of the left arrow "<-" are the values that you can write to that method/action.
 
 "HasEvent" keyword indicates that there's a particular event which will be reported by that grove module, you can receive an explicit semantic event message from the event reporting websocket, e.g. {u'msg': {u'button_pressed': u'0'}} which means the button attached to GPIO0 is pressed.
 
@@ -133,7 +133,7 @@ response:
 
 ##### POST /v1/node/Grove_Instance_name/Property/
 
-Write or set the value to a specified property of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
+Write or set the value to a specified property/method/action of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
 
 Note: Get to know the type of arguments with .well-known API output
 
