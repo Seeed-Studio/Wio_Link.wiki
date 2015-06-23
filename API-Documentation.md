@@ -120,7 +120,7 @@ The items on the right of the right arrow "->" are the properties that you can r
 "HasEvent" keyword indicates that there's a particular event which will be reported by that grove module, you can receive an explicit semantic event message from the event reporting websocket, e.g. {u'msg': {u'button_pressed': u'0'}} which means the button attached to GPIO0 is pressed.
 
 
-##### GET /v1/node/Grove_Instance_name/Property/[Arg1[/arg2]]
+##### GET /v1/node/GroveInstanceName/Property/[Arg1[/arg2]]
 
 Read a specified property of a specified grove instance on that node, returns the json expression of the property.
 
@@ -136,7 +136,7 @@ response:
 
     {"status": 200, "msg": {"cz": 78.0, "cy": 45.6, "cx": 12.3, "degree": 90}}
 
-##### POST /v1/node/Grove_Instance_name/Property/
+##### POST /v1/node/GroveInstanceName/Property-or-Method-or-Action/
 
 Write or set the value to a specified property/method/action of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
 
