@@ -106,7 +106,14 @@ or
 
 response:
 
-    {"status": 200, "msg": ["GET /v1/Grove_Example1/temp -> int : temp", "GET /v1/Grove_Example1/uint8_value -> uint8_t : value", "GET /v1/Grove_Example1/with_arg/int_arg -> float : cx, float : cy, float : cz, int : degree", "GET /v1/Grove_Example1/compass -> float : cx, float : cy, float : cz, int : degree", "GET /v1/Grove_Example1/acc -> float : ax, float : ay, float : az", "GET /v1/Grove_Example1/humidity -> float : humidity", "POST /v1/Grove_Example1/multi_value/int_a/float_b/uint32_t_c", "POST /v1/Grove_Example1/acc_mode/uint8_t_mode", "POST /v1/Grove_Example1/float_value/float_f"]}
+```json
+{"status": 200, "msg": ["GET /v1/node/GroveAccMMA7660/accelerometer -> float: *ax, float: *ay, float: *az", "GET /v1/node/Grove_Example1/with_arg/int_arg -> float: *cx, float: *cy, float: *cz, int: *degree", "POST /v1/node/Grove_Example1/float_value <- float f", "HasEvent Grove_Example1", "POST /v1/node/Grove_Gyro_ITG3200/zerocalibrate <- void"]}
+```
+
+The items on the right of the right arrow "->" are the properties that you can read via that API call, while the items on the right of the left arrow "<-" are the values that you can write that method/action.
+
+"HasEvent" keyword indicates that there's a particular event which will be reported by that grove module, you can receive an explicit semantic event message from the event reporting websocket, e.g. {u'msg': {u'button_pressed': u'0'}} which means the button attached to GPIO0 is pressed.
+
 
 ##### GET /v1/node/Grove_Instance_name/Property/[Arg1[/arg2]]
 
