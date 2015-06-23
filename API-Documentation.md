@@ -16,6 +16,8 @@ Arguments in post body must be specified in application/x-www-form-urlencoded fo
 
 ### User management APIs
 
+> Access with User Token
+
 ##### POST /v1/user/create
 
     curl -d email=[email here] -d password=[password here] https://iot.yuzhe.me/v1/user/create
@@ -42,6 +44,8 @@ response:
     {"status": 200, "msg": "Logged in", "token": "aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"}
 
 ### Nodes management APIs
+
+> Access with User Token
 
 ##### POST /v1/nodes/create
 
@@ -77,6 +81,8 @@ response:
 
 ### Grove driver scanning APIs
 
+> Access with User Token
+
 ##### GET /v1/scan/drivers
 
     curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"  https://iot.yuzhe.me/v1/scan/drivers
@@ -98,6 +104,8 @@ or
     {"status":"Failed", "msg":"Fail cause"}
 
 ### Node property call APIs
+
+> Access with Node Token
 
 ##### GET /v1/node/.well-known
 
