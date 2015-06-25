@@ -53,10 +53,13 @@ Then you need to create a config file for the server process:
 
     vim /etc/supervisor/conf.d/esp8266_server.conf
 
-    [program:esp8266]
-    command=python /root/esp8266_iot_node/server.py -log_file_prefix=/root/esp8266_iot_node/server.log
-    autorestart=true
-    user=root
+```shell
+[program:esp8266]
+directory=/root/esp8266_iot_node/
+command=python /root/esp8266_iot_node/server.py -log_file_prefix=/root/esp8266_iot_node/server.log
+autorestart=true
+user=root
+```
 
 Start the process by: 
   
