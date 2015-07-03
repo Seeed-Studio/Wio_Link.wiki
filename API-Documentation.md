@@ -34,6 +34,16 @@ response:
 
     {"status": 200, "msg": "Password changed, new token is given", "token": "aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"}
 
+##### POST /v1/user/retrievepassword
+
+If you forget your password, you can retrieve it by this API. You should specify the right email address, otherwise you will not receive the email with new password attached.
+
+    curl -d email=[new email here] https://iot.yuzhe.me/v1/user/retrievepassword
+
+response:
+
+    {"status": 200, "msg": "The password has been sent to your email address\n"}
+
 
 ##### POST /v1/user/login
 
