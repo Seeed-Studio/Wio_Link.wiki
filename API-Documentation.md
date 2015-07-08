@@ -130,7 +130,7 @@ response:
 "GET /v1/node/GroveAccMMA7660/accelerometer -> float: ax, float: ay, float: az", 
 "GET /v1/node/Grove_Example1/with_arg/int_arg -> float: cx, float: cy, float: cz, int: degree", 
 "POST /v1/node/Grove_Example1/float_value <- float f", 
-"HasEvent Grove_Example1", 
+"HasEvent Grove_Button1 button_pressed", 
 "POST /v1/node/Grove_Gyro_ITG3200/zerocalibrate <- void"]}
 ```
 
