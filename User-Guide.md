@@ -2,16 +2,18 @@
 
 ###LEDs
 
-The Blue led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the blue led will blink while downloading firmware.
+The RED led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the RED led will blink while downloading firmware.
 
-By default, the firmware uses UART1 as the debug messaging console, so the blue led will also blink when there's something printed out of UART1.
+By default, the firmware uses UART1 as the debug messaging console, so the RED led will also blink when there's something printed out of UART1.
 
-The red led is the indicator led. It has the following blink patterns:
+The BLUE led is the indicator led. It has the following blink patterns:
 
-* on 1s and off 1s - The node is online
-* blink quickly - requesting IP address from router
+* blink twice quickly then off 1s - requesting IP address from router
+* blink quickly (on 100ms then off 100ms) - in smart config state 
+* blink once quickly then off 1s - connecting to the server
+* on 1s then off 1s - The node is online
 * on constantly - the node is dead for not getting IP or not connecting to server.
-* blink twice quickly then off 1s - in smart config state
+
 
 ###Debug Console
 
