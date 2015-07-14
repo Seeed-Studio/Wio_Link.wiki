@@ -173,13 +173,27 @@ response:
     {"status": 200, "msg": "OK"}
 
     {"status": 200, "msg": "Failed"}
-    
+
+##### GET /v1/node/config
+
+This API let user retrieve the last config file which is in the format of yaml. 
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/config
+
+response:
+
+```json
+{"status": 200, "msg": "Grove_Relay:\r\n  name: Grove_Relay\r\n  construct_arg_list:\r\n    pin: 12\r\n"}
+```    
     
 ### Node Event API (use Websocket)
+
+##### connect wss://iot.yuzhe.me/v1/node/event
+
 If you want to get the node event at any time, you should open a websocket in the client's background. After, send the Node Key to complete the handshake. Like this:
 ```javascript
     <script>    
-    var ws = new WebSocket'wss://iot.yuzhe.me/v1/nodes/event');
+    var ws = new WebSocket'wss://iot.yuzhe.me/v1/node/event');
     ws.onopen = function() {
         ws.send("d6d68b4b6b43f213569f5832dd8277b2");
     };
