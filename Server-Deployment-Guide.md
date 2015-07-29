@@ -38,6 +38,10 @@ Hope you get the log like this:
 
     SQLite version: 3.8.3.1
 
+Run the scan script to scan all the grove drivers:
+
+    python ./scan_drivers.py
+
 Test building by:
  
     python ./build_firmware.py
