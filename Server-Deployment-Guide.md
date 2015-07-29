@@ -83,6 +83,7 @@ Please refer to this web page for detailed guide: https://www.digitalocean.com/c
 Enable proxy module of apache:
 
     sudo a2enmod proxy
+    sudo a2enmod proxy_http
 
 Add the following line to /etc/apache2/sites-available/default-ssl.conf:
 
