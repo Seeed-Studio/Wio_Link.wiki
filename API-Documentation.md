@@ -20,7 +20,7 @@ Arguments in post body must be specified in application/x-www-form-urlencoded fo
 
 ##### POST /v1/user/create
 
-    curl -d email=[email here] -d password=[password here] https://iot.yuzhe.me/v1/user/create
+    curl -d email=[email here] -d password=[password here] https://iot.seeed.cc/v1/user/create
 
 response:
 
@@ -28,7 +28,7 @@ response:
 
 ##### POST /v1/user/changepassword
 
-    curl -d password=[new password here] https://iot.yuzhe.me/v1/user/changepassword?access_token=9L0_ofzPHnan91UQbtcCS4KzCI8BGQk6-OgMOtmnI3Q
+    curl -d password=[new password here] https://iot.seeed.cc/v1/user/changepassword?access_token=9L0_ofzPHnan91UQbtcCS4KzCI8BGQk6-OgMOtmnI3Q
 
 response:
 
@@ -38,7 +38,7 @@ response:
 
 If you forget your password, you can retrieve it by this API. You should specify the right email address, otherwise you will not receive the email with new password attached.
 
-    curl -d email=[new email here] https://iot.yuzhe.me/v1/user/retrievepassword
+    curl -d email=[new email here] https://iot.seeed.cc/v1/user/retrievepassword
 
 response:
 
@@ -47,7 +47,7 @@ response:
 
 ##### POST /v1/user/login
 
-    curl -d email=[email here] -d password=[password here] https://iot.yuzhe.me/v1/user/login
+    curl -d email=[email here] -d password=[password here] https://iot.seeed.cc/v1/user/login
 
 response:
 
@@ -59,7 +59,7 @@ response:
 
 ##### POST /v1/nodes/create
 
-    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" -d name=node_1  https://iot.yuzhe.me/v1/nodes/create
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" -d name=node_1  https://iot.seeed.cc/v1/nodes/create
 
 response:
 
@@ -67,7 +67,7 @@ response:
 
 ##### GET /v1/nodes/list
 
-    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" https://iot.yuzhe.me/v1/nodes/list
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" https://iot.seeed.cc/v1/nodes/list
 
 response:
 
@@ -75,7 +75,7 @@ response:
 
 ##### POST /v1/nodes/rename
 
-    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" -d name=node_2  https://iot.yuzhe.me/v1/nodes/rename
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" -d name=node_2  https://iot.seeed.cc/v1/nodes/rename
 
 response:
 
@@ -83,7 +83,7 @@ response:
     
 ##### POST /v1/nodes/delete
 
-    curl -H "Authorization: token StiLU1g5SNfQYWQLKpB7uMuE4l2uQuamKMBsIW1RGgA" https://iot.yuzhe.me/v1/nodes/delete -d "node_sn=bac0df2d1b01b32c8ad3a0efbfc31c5f"
+    curl -H "Authorization: token StiLU1g5SNfQYWQLKpB7uMuE4l2uQuamKMBsIW1RGgA" https://iot.seeed.cc/v1/nodes/delete -d "node_sn=bac0df2d1b01b32c8ad3a0efbfc31c5f"
 
 response:
 
@@ -95,7 +95,7 @@ response:
 
 ##### GET /v1/scan/drivers
 
-    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"  https://iot.yuzhe.me/v1/scan/drivers
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"  https://iot.seeed.cc/v1/scan/drivers
 
 response:
 
@@ -103,7 +103,7 @@ response:
 
 ##### GET /v1/scan/status
 
-    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"  https://iot.yuzhe.me/v1/scan/status
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"  https://iot.seeed.cc/v1/scan/status
 
 response:
 
@@ -121,7 +121,7 @@ or
 
 ".well-known" API prints all the available resources on that node.
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/.well-known
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/.well-known
 
 response:
 
@@ -145,9 +145,9 @@ Read a specified property of a specified grove instance on that node, returns th
 
 Note: Get to know the type of arguments with .well-known API output
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/Grove_Example1/temp
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/Grove_Example1/temp
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/Grove_Example1/with_arg/90
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/Grove_Example1/with_arg/90
 
 response:
 
@@ -163,9 +163,9 @@ Note: Get to know the type of arguments with .well-known API output
 
 Note2: Only this API supports application/json post body.
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "{\"f\":10.5}" https://iot.yuzhe.me/v1/node/Grove_Example1/float_value
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "{\"f\":10.5}" https://iot.seeed.cc/v1/node/Grove_Example1/float_value
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "a=10&b=10.5&c=445566" https://iot.yuzhe.me/v1/node/Grove_Example1/multi_value
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "a=10&b=10.5&c=445566" https://iot.seeed.cc/v1/node/Grove_Example1/multi_value
 
 
 response:
@@ -178,7 +178,7 @@ response:
 
 This API let user retrieve the last config file which is in the format of yaml. 
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.yuzhe.me/v1/node/config
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/config
 
 response:
 
@@ -188,12 +188,12 @@ response:
     
 ### Node Event API (use Websocket)
 
-##### connect wss://iot.yuzhe.me/v1/node/event
+##### connect wss://iot.seeed.cc/v1/node/event
 
 If you want to get the node event at any time, you should open a websocket in the client's background. After, send the Node Key to complete the handshake. Like this:
 ```javascript
     <script>    
-    var ws = new WebSocket'wss://iot.yuzhe.me/v1/node/event');
+    var ws = new WebSocket'wss://iot.seeed.cc/v1/node/event');
     ws.onopen = function() {
         ws.send("d6d68b4b6b43f213569f5832dd8277b2");
     };
