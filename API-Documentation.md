@@ -75,7 +75,7 @@ response:
 
 ##### POST /v1/nodes/rename
 
-    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" -d name=node_2  https://iot.seeed.cc/v1/nodes/rename
+    curl -H "Authorization: token aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA" https://iot.seeed.cc/v1/nodes/rename -d node_sn=160769ffa50feae76ec6f7a4fb95bf6c -d name=new_name
 
 response:
 
