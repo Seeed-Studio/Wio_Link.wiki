@@ -64,6 +64,7 @@ directory=/root/esp8266_iot_node/
 command=python /root/esp8266_iot_node/server.py -log_file_prefix=/root/esp8266_iot_node/server.log
 autorestart=true
 user=root
+environment=PATH="/opt/xtensa-lx106-elf/bin:%(ENV_PATH)s"
 ```
 
 Start the process by: 
