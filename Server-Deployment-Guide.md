@@ -61,14 +61,18 @@ Then you need to create a config file for the server process:
 ```shell
 [program:esp8266]
 directory=/root/esp8266_iot_node/
-command=python /root/esp8266_iot_node/server.py -log_file_prefix=/root/esp8266_iot_node/server.log
+command=python /root/esp8266_iot_node/server.py 
 autorestart=true
 user=root
+redirect_stderr=true
+stdout_logfile=/root/supervisor_log/log.txt
+stderr_logfile=/root/supervisor_log/err.txt
 environment=PATH="/opt/xtensa-lx106-elf/bin:%(ENV_PATH)s"
 ```
 
 Start the process by: 
   
+    sudo mkdir -p /root/supervisor_log
     sudo supervisorctl start esp8266
 
 # 5. Apache as the front-end portal
