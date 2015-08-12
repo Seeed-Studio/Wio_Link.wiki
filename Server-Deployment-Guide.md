@@ -89,6 +89,7 @@ Enable proxy module of apache:
 
     sudo a2enmod proxy
     sudo a2enmod proxy_http
+    sudo a2enmod proxy_wstunnel
 
 Add the following line to /etc/apache2/sites-available/default-ssl.conf:
 
@@ -100,6 +101,9 @@ Add the following line to /etc/apache2/sites-available/default-ssl.conf:
                          Order deny,allow
                         Allow from all
                 </Proxy>
+
+                ProxyPass /v1/node/event http://127.0.0.1:8080/v1/node/event
+                ProxyPassReverse /v1/node/event http://127.0.0.1:8080/v1/node/event
 
                 ProxyPass /v1 http://127.0.0.1:8080/v1
                 ProxyPassReverse /v1 http://127.0.0.1:8080/v1
