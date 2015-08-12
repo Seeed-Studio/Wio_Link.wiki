@@ -193,7 +193,7 @@ response:
 If you want to get the node event at any time, you should open a websocket in the client's background. After, send the Node Key to complete the handshake. Like this:
 ```javascript
     <script>    
-    var ws = new WebSocket'wss://iot.seeed.cc/v1/node/event');
+    var ws = new WebSocket('wss://iot.seeed.cc/v1/node/event');
     ws.onopen = function() {
         ws.send("d6d68b4b6b43f213569f5832dd8277b2");
     };
