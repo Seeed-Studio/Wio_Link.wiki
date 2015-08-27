@@ -180,6 +180,8 @@ response:
 
     {"status": 205, "msg": "Failed"}
 
+    {"status": 205, "msg": "fail reason here."}   #if driver tells the fail reason
+
 ##### GET /v1/node/config
 
 This API let user retrieve the last config file which is in the format of yaml. 
