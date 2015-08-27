@@ -155,6 +155,10 @@ response:
 
     {"status": 200, "msg": {"cz": 78.0, "cy": 45.6, "cx": 12.3, "degree": 90}}
 
+    {"status": 205, "msg": null}
+
+    {"status": 205, "msg": "error description here."}   #if driver tells the error reason
+
 ##### POST /v1/node/GroveInstanceName/Property-or-Method-or-Action/
 
 Write or set the value to a specified property/method/action of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
@@ -172,7 +176,7 @@ response:
 
     {"status": 200, "msg": "OK"}
 
-    {"status": 200, "msg": "Failed"}
+    {"status": 205, "msg": "Failed"}
 
 ##### GET /v1/node/config
 
