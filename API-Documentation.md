@@ -180,7 +180,7 @@ response:
 
     {"status": 205, "msg": "Failed"}
 
-    {"status": 205, "msg": "fail reason here."}   #if driver tells the fail reason
+    {"status": 205, "msg": "failure reason here."}   #if driver tells the fail reason
 
 ##### GET /v1/node/config
 
