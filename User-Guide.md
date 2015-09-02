@@ -18,7 +18,7 @@ The BLUE led is the indicator led. It has the following blink patterns:
 
 
 
-###Process of connecting to cloud
+###Process of Connecting to Cloud
 
 Assuming that user has finished the configure operation and Pion One can join WiFi router now, the following are steps Pion One will take to connect to the Could:
 
@@ -28,4 +28,20 @@ Assuming that user has finished the configure operation and Pion One can join Wi
 
 The GPIO2 is the TX of UART1 (UART1 only has TX). So if you want to view the debug messages, connect the GPIO2 to a UART RX port, then configure the baud rate to 74880.
 
-###Download Firmware Manually
+###Repair Bricked Pion One
+
+Follow the steps below:
+
+1. Download files:
+    1. Flash tool: 
+    2. Firmware: 
+    3. Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/f/f1/Esp8266_sdk1.1.1_bins.zip
+
+###Use Pion One Offline
+
+#### Use Pion One as Arduino
+
+#### Use Pion One's SDK and Program in Arduino-Style
+
+
+
