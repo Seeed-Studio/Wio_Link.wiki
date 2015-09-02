@@ -85,7 +85,7 @@ Follow the steps below:
 4. Open ESP FLASH DOWNLOAD TOOL V1.2
 5. Configure like picture below
 6. Click START
-7. Press FUNCTION key then press RESET key
+7. Press and hold FUNCTION key then press RESET key, then release both
 8. The download should begin, if not, please redo step 7.
 
 ![](http://www.seeedstudio.com/wiki/images/7/7d/Esp_flash_download_tool_cinfig.png)
