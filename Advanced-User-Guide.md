@@ -99,4 +99,4 @@ After this, you may add this node as a new one to your account with the mobile A
 
 #### Use Pion One's SDK and Program in Arduino-Style
 
-
+You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2.
