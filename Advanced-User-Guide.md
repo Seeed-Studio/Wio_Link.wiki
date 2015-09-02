@@ -76,8 +76,8 @@ GET /GrovePIR/approach
 
 Follow the steps below:
 
-1. Download files(The tool only works with Windows):
-    1. Flash tool: http://bbs.espressif.com/download/file.php?id=385
+1. Download files:
+    1. Flash tool: http://bbs.espressif.com/download/file.php?id=385 (only works with Windows)
     2. Firmware: [user1.bin](https://github.com/Seeed-Studio/Pion_One/blob/master/users_build/local_user/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Pion_One/blob/master/users_build/local_user/user2.bin)
     3. Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/f/f1/Esp8266_sdk1.1.1_bins.zip
 2. Unzip .rar and .zip files
@@ -98,6 +98,5 @@ After this, you may add this node as a new one to your account with the mobile A
 #### Use Pion One as Arduino
 
 #### Use Pion One's SDK and Program in Arduino-Style
-
 
 
