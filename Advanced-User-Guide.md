@@ -1,6 +1,6 @@
 ###About The Board
 
-###LEDs
+###LED Blink Patterns
 
 The RED led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the RED led will blink while downloading firmware.
 
