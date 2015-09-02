@@ -46,6 +46,8 @@ Follow the steps below:
 
 ![](http://www.seeedstudio.com/wiki/images/7/7d/Esp_flash_download_tool_cinfig.png)
 
+After this, you may add this node as a new one to your account with the mobile App.
+
 
 ###Use Pion One Offline
 
