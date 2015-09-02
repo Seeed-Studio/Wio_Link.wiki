@@ -58,7 +58,7 @@ Free heap size: 11944
 Private key: 3fbb718166476e8d2e8b5b87bdfa785a
 Node SN: c3c60c0cf3720fec7d599c0e41065232
 start to establish network connection.
-connect to ssid stu.se.private with passwd depot0510se
+connect to ssid xxxxxxxx with passwd xxxxxxxx
 Wait getting ip, state: CONNECTING
 Wait getting ip, state: CONNECTING
 Wait getting ip, state: CONNECTING
