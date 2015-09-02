@@ -28,6 +28,50 @@ Assuming that user has finished the configure operation and Pion One can join Wi
 
 The GPIO2 is the TX of UART1 (UART1 only has TX). So if you want to view the debug messages, connect the GPIO2 to a UART RX port, then configure the baud rate to 74880.
 
+The printed debug messages will be something like this:
+
+```c
+load 0x40100000, len 1396, room 16 
+tail 4
+chksum 0x89
+load 0x3ffe8000, len 776, room 4 
+tail 4
+chksum 0xe8
+load 0x3ffe8308, len 540, room 4 
+tail 8
+chksum 0xc0
+csum 0xc0
+
+2nd boot version : 1.4(b1)
+  SPI Speed      : 40MHz
+  SPI Mode       : QIO
+  SPI Flash Size & Map: 32Mbit(1024KB+1024KB)
+jump to run user1 @ 1000
+
+Rüþ
+
+
+Boot reason: 1
+Node name: esp8266_node
+Chip id: 0x0000a43e
+Free heap size: 11944
+Private key: 3fbb718166476e8d2e8b5b87bdfa785a
+Node SN: c3c60c0cf3720fec7d599c0e41065232
+start to establish network connection.
+connect to ssid stu.se.private with passwd depot0510se
+Wait getting ip, state: CONNECTING
+Wait getting ip, state: CONNECTING
+Wait getting ip, state: CONNECTING
+Wait getting ip, state: CONNECTING
+Done. IP: 192.168.18.224
+main_connection_init.
+main conn connected
+confirm hello: 1 
+handshake done, keep-alive
+GET /GrovePIR/approach
+
+```
+
 ###Repair Bricked Pion One
 
 Follow the steps below:
