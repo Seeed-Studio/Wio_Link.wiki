@@ -8,11 +8,15 @@ By default, the firmware uses UART1 as the debug messaging console, so the RED l
 
 The BLUE led is the indicator led. It has the following blink patterns:
 
+* breathing - Under configuration mode
 * blink twice quickly then off 1s - requesting IP address from router
-* blink quickly (on 100ms then off 100ms) - in config mode / OTA 
 * blink once quickly then off 1s - connecting to the server
 * on 1s then off 1s - The node is online
 * on constantly - the node is dead for not getting IP or not connecting to server.
+* blink quickly (on 100ms then off 100ms) - OTA 
+
+
+
 
 ###Process of connecting to cloud
 
