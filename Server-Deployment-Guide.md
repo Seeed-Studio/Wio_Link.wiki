@@ -102,8 +102,8 @@ Add the following line to /etc/apache2/sites-available/default-ssl.conf:
                         Allow from all
                 </Proxy>
 
-                ProxyPass /v1/node/event http://127.0.0.1:8080/v1/node/event
-                ProxyPassReverse /v1/node/event http://127.0.0.1:8080/v1/node/event
+                ProxyPass /v1/node/event ws://127.0.0.1:8080/v1/node/event
+                ProxyPassReverse /v1/node/event ws://127.0.0.1:8080/v1/node/event
 
                 ProxyPass /v1 http://127.0.0.1:8080/v1
                 ProxyPassReverse /v1 http://127.0.0.1:8080/v1
