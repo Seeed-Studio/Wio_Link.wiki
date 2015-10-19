@@ -119,7 +119,7 @@ or
 
 ##### GET /v1/node/.well-known
 
-".well-known" API prints all the available resources on that node.
+".well-known" API prints all the available resources on that node. This API needs the node online.
 
     curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/.well-known
 
@@ -184,6 +184,16 @@ response:
 
 ##### GET /v1/node/config
 
+This API shows a web page that displays the APIs available.
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/resources
+
+response:
+
+A web page.   
+ 
+##### GET /v1/node/resources
+
 This API let user retrieve the last config file which is in the format of yaml. 
 
     curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/config
@@ -193,7 +203,7 @@ response:
 ```json
 {"status": 200, "msg": "Grove_Relay:\r\n  name: Grove_Relay\r\n  construct_arg_list:\r\n    pin: 12\r\n"}
 ```    
-    
+ 
 ### Node Event API (use Websocket)
 
 ##### connect wss://iot.seeed.cc/v1/node/event
