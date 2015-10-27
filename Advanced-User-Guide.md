@@ -159,8 +159,8 @@ I2C：
 
 There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. By default, it will compile both user1.bin and user2.bin. To speed up the compiling, you can export DEV environment variable to 1 to avoid compile user2.bin.
 
-> export DEV=1
-> ../../build_firmware.py
+    export DEV=1
+    ../../build_firmware.py
 
 ##### Notes
 
