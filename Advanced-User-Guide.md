@@ -78,8 +78,8 @@ Follow the steps below:
 
 1. Download files:
     1. Flash tool: http://bbs.espressif.com/download/file.php?id=385 (only works with Windows)
-    2. Firmware: [user1.bin](https://github.com/Seeed-Studio/Pion_One/) [user2.bin](https://github.com/Seeed-Studio/Pion_One/)
-    3. Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/f/f1/Esp8266_sdk1.1.1_bins.zip
+    2. Firmware: [user1.bin](https://github.com/Seeed-Studio/Pion_One/blob/dev/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Pion_One/blob/dev/users_build/local_user_00000000000000000000/user2.bin)
+    3. Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
 2. Unzip .rar and .zip files
 3. Install the driver for CP2102 ( Windows 7+ may install automatically) 
 4. Open ESP FLASH DOWNLOAD TOOL V1.2
