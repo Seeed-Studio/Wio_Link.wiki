@@ -99,4 +99,30 @@ After this, you may add this node as a new one to your account with the mobile A
 
 #### Use Pion One's SDK and Program in Arduino-Style
 
+The whole project's source code provides a good framework to native program instead of programing directly based on SDK. The benefits are:
+
+* C++ environment
+* Grove drivers ready
+* Arduino style programing(setup and loop)
+* Simple Makefile modification
+
+##### Steps
+
+1. Download the whole project
+2. Enter users_build/local_user_00000000000000000000
+3. Programe. Edit Demo.cpp or you can rename Demo.cpp into anyname.cpp with setup and loop function remained, you can also create new header files and source files in this directory. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project.
+4. Finally modify the Makefile and execute '../../build_firmware.py'
+
+##### How to use the build-in grove drivers
+
+You can use the grove drivers in two ways.
+
+**No.1 is to let the grove invoked as Web of Thing, you can call the API endpoints through the server **
+
+To set the server ip address, you can perform a one time configuration with the mobile App, after this, the server's ip address has been stored in the flash until reflash esp_init_data_default.bin. The second method to change the server's ip address is to modify the source code. To do this, search "EEPROM.getDataPtr() + EEP_OTA_SERVER_IP" and "EEPROM.getDataPtr() + EEP_DATA_SERVER_IP" in the whole project and replace them with your ip address (deploy a private server or use seeed's servers).
+
+**No.2 is to use the grove drive as native code**
+
+In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000.
+
 You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2.
