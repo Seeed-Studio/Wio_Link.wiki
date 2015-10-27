@@ -155,6 +155,11 @@ I2C：
             pinsda: 4
             pinscl: 5
 
+The 1st line is the grove instance name, it takes legal characters from C variables.
+
+name tag should be copied from the //GROVE_NAME line in the grove driver's header file
+
+
 ##### How to compile
 
 There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. By default, it will compile both user1.bin and user2.bin. To speed up the compiling, you can export DEV environment variable to 1 to avoid compile user2.bin.
