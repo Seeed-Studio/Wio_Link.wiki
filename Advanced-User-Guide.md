@@ -22,7 +22,7 @@ The BLUE led is the indicator led. It has the following blink patterns:
 
 Assuming that user has finished the configure operation and Pion One can join WiFi router now, the following are steps Pion One will take to connect to the Could:
 
-![](http://www.seeedstudio.com/wiki/images/f/f8/Pion_one_connecting_cloud.png)
+![](http://www.seeedstudio.com/wiki/images/7/7a/QQ20151027-0.png)
 
 ###Debug Console
 
