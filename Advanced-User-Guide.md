@@ -131,14 +131,36 @@ In this way, you can just copy the files under the grove's folder into users_bui
 
 1. The indent of yaml file is 4 spaces
 2. One more space must be appended to 'name:' tag
-3. Refer to the template of different peripherals
+3. Refer to the templates of different peripherals
 
-Digital IO peripheral example:
+Digital IO:
 
-`GroveRelay:
-    name: Grove_Relay
-    construct_arg_list:
-        pin: 14`
+> GroveRelay:
+>     name: Grove_Relay
+>     construct_arg_list:
+>         pin: 14
+
+Analog:
+
+> GroveAirQ:
+>     name: Grove - Air Quality Sensor
+>     construct_arg_list:
+>         pin: 17
+
+I2C：
+
+> GroveCompass111:
+>     name: Grove-3Axis Compass
+>     construct_arg_list:
+>         pinsda: 4
+>         pinscl: 5
+
+##### How to compile
+
+There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. By default, it will compile both user1.bin and user2.bin. To speed up the compiling, you can export DEV environment variable to 1 to avoid compile user2.bin.
+
+> export DEV=1
+> ../../build_firmware.py
 
 ##### Notes
 
