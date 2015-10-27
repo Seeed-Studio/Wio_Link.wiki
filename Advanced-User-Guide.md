@@ -117,12 +117,30 @@ The whole project's source code provides a good framework to native program inst
 
 You can use the grove drivers in two ways.
 
-**No.1 is to let the grove invoked as Web of Thing, you can call the API endpoints through the server **
+No.1 is to let the grove invoked as Web of Thing, you can call the API endpoints through the server
 
 To set the server ip address, you can perform a one time configuration with the mobile App, after this, the server's ip address has been stored in the flash until reflash esp_init_data_default.bin. The second method to change the server's ip address is to modify the source code. To do this, search "EEPROM.getDataPtr() + EEP_OTA_SERVER_IP" and "EEPROM.getDataPtr() + EEP_DATA_SERVER_IP" in the whole project and replace them with your ip address (deploy a private server or use seeed's servers).
 
-**No.2 is to use the grove drive as native code**
+With server ip set, edit connection_config.yaml. See "How to edit connection_config.yaml" below.
+
+No.2 is to use the grove drive as native code
 
 In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000.
 
-You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2.
+##### How to edit connection_config.yaml
+
+1. The indent of yaml file is 4 spaces
+2. One more space must be appended to 'name:' tag
+3. Refer to the template of different peripherals
+
+Digital IO peripheral example:
+
+`GroveRelay:
+    name: Grove_Relay
+    construct_arg_list:
+        pin: 14`
+
+##### Notes
+
+1. Never delay the loop over 20ms, that will cause the watchdog timeout
+2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2.
