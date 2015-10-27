@@ -135,25 +135,25 @@ In this way, you can just copy the files under the grove's folder into users_bui
 
 Digital IO:
 
-> GroveRelay:
->     name: Grove_Relay
->     construct_arg_list:
->         pin: 14
+    GroveRelay:
+        name: Grove_Relay
+        construct_arg_list:
+            pin: 14
 
 Analog:
 
-> GroveAirQ:
->     name: Grove - Air Quality Sensor
->     construct_arg_list:
->         pin: 17
+    GroveAirQ:
+        name: Grove - Air Quality Sensor
+        construct_arg_list:
+            pin: 17
 
 I2C：
 
-> GroveCompass111:
->     name: Grove-3Axis Compass
->     construct_arg_list:
->         pinsda: 4
->         pinscl: 5
+    GroveCompass111:
+        name: Grove-3Axis Compass
+        construct_arg_list:
+            pinsda: 4
+            pinscl: 5
 
 ##### How to compile
 
