@@ -97,6 +97,8 @@ After this, you may add this node as a new one to your account with the mobile A
 
 #### Use Pion One as Arduino
 
+Please refer to https://github.com/esp8266/Arduino
+
 #### Use Pion One's SDK and Program in Arduino-Style
 
 The whole project's source code provides a good framework to native program instead of programing directly based on SDK. The benefits are:
