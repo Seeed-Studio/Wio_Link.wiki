@@ -106,14 +106,14 @@ The whole project's source code provides a good framework to native program inst
 * C++ environment
 * Grove drivers ready
 * Arduino style programing(setup and loop)
-* Simple Makefile modification
+* Non-Makefile modification
 
 ##### Steps
 
 1. Download the whole project
 2. Enter users_build/local_user_00000000000000000000
 3. Programe. Edit Demo.cpp or you can rename Demo.cpp into anyname.cpp with setup and loop function remained, you can also create new header files and source files in this directory. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project.
-4. Finally modify the Makefile and execute '../../build_firmware.py'
+4. Finally execute '../../build_firmware.py'
 
 ##### How to use the build-in grove drivers
 
