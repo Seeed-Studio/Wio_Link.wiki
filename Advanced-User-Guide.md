@@ -1,6 +1,6 @@
-###About The Board
+### 1. About The Board
 
-###LED Blink Patterns
+### 2. LED Blink Patterns
 
 The RED led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the RED led will blink while downloading firmware.
 
@@ -18,13 +18,13 @@ The BLUE led is the indicator led. It has the following blink patterns:
 
 
 
-###Process of Connecting to Cloud
+### 3. Process of Connecting to Cloud
 
 Assuming that user has finished the configure operation and Pion One can join WiFi router now, the following are steps Pion One will take to connect to the Could:
 
 ![](http://www.seeedstudio.com/wiki/images/7/7a/QQ20151027-0.png)
 
-###Debug Console
+### 4. Debug Console
 
 The GPIO2 is the TX of UART1 (UART1 only has TX). So if you want to view the debug messages, connect the GPIO2 to a UART RX port, then configure the baud rate to 74880.
 
@@ -72,7 +72,7 @@ GET /GrovePIR/approach
 
 ```
 
-###Repair Bricked Pion One
+### 5. Repair Bricked Pion One
 
 Follow the steps below:
 
@@ -93,13 +93,13 @@ Follow the steps below:
 After this, you may add this node as a new one to your account with the mobile App.
 
 
-###Use Pion One Offline
+### 6. Use Pion One Offline
 
-#### Use Pion One as Arduino
+#### 6.1 Use Pion One as Arduino
 
 Please refer to https://github.com/esp8266/Arduino
 
-#### Use Pion One's SDK and Program in Arduino-Style
+#### 6.2 Use Pion One's SDK and Program in Arduino-Style
 
 The whole project's source code provides a good framework to native program instead of programing directly based on SDK. The benefits are:
 
