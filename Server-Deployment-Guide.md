@@ -1,6 +1,6 @@
 # 1. Deploy with Docker
 
-## 1.1 Get apache ready for the frond-end
+## 1.1 Get apache ready as the frond-end
 
 We need the API calls ssl security enhenced. Apache's https support is production verified. Also, Apache is mostly default installed at linux servers, and port 80 is used by apache. So if we want to the APIs exposed to the standard 80/443 port, We need apache to be the reverse-proxy for pion one server.
 
