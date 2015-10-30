@@ -45,7 +45,9 @@ Save and restart the apache server: sudo service apache2 restart
     docker run -itd  --name p1 --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node killingjacky/pion-one-server
     docker ps -l
 
-This will start a container from killingjacky/pion-one-server image, and run in daemon mode. You can attach to the console of the container with:
+This will start a container from killingjacky/pion-one-server image, and run in daemon mode. The container will start automatically when the system boots up.
+
+You can attach to the console of the container with:
 
     docker attach p1
 
@@ -56,6 +58,11 @@ Then edit the file /root/esp8266_iot_node/config.py with your domain / IP.
 The server will automatically restart when it detected the file was modified.
 
 Then ctrl+p ctrl+q to quit the console. **Please note that do not use exit to logout the shell, that will cause the container stopped.**
+
+If unfortunately you stopped the container, start it again with:
+
+    docker start p1
+    docker ps -l
 
 ## 1.4 Tip for backup
 
