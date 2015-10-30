@@ -165,7 +165,7 @@ Start the process by:
 
 ## 2.5 Apache as the front-end portal
 
-Refer to #1.1
+Refer to [#1.1](Server-Deployment-Guide#11-get-apache-ready-as-the-frond-end)
 
 ## 2.6 Block 8080 port
 
