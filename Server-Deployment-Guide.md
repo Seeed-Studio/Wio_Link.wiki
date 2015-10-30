@@ -71,7 +71,7 @@ Mounts": [
     {
         "Name": "fac362...80535",
         "Source": "/var/lib/docker/volumes/fac362...80535/_data",
-        "Destination": "/webapp",
+        "Destination": "/root/esp8266_iot_node",
         "Driver": "local",
         "Mode": "",
         "RW": true
