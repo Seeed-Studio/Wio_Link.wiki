@@ -123,7 +123,7 @@ note: if you get error that "Python.h" not found, install the python-dev with:
 
 ## 2.3 Clone the repositery
 
-    git clone https://github.com/KillingJacky/esp8266_iot_node.git
+    git clone https://github.com/Seeed-Studio/Pion_One.git
 
 Test running by:
 
