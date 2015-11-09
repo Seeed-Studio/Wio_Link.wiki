@@ -121,7 +121,7 @@ note: if you get error that "Python.h" not found, install the python-dev with:
 
     apt-get install python-dev
 
-## 2.3 Clone the repositery
+## 2.3 Clone the repository
 
     git clone https://github.com/Seeed-Studio/Pion_One.git
 
