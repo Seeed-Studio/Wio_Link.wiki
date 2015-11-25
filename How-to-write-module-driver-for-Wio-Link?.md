@@ -1,48 +1,71 @@
-## Rules for writing compatible grove drivers(beta, internal use)
+## The Scene
 
-* All hardware calls must be made through suli2 api
-* **驱动可以分为两层, 第一层是过程式实现(方便移植到C平台),第二层为class封装**
-* **第一层如果无法做到无状态(无法避免使用全局变量),则去掉第一层仅实现class封装即可**
-* 为跨平台需要,在驱动实现中进行位移运算时,数据类型采用标准库中定义的带宽度类型名,例如int16_t,不建议使用int(各平台宽度不同)
-* 规范的格式
-  * 完整的header注释
-  * 较完整的function注释
-  * 函数名及变量名均采用小写
-  * 分词采用下划线
-* 为自动处理脚本而约定的特殊格式
-  * 文件命名格式: grove打头,单词小写,下划线分词, 例如 grove_3axis_acc.h / grove_light_sensor.h / grove_nfc.h
-  * 若采用两层实现,class封装层文件名中必须包含class字样, 例如 grove_3axis_acc_class.h
-  * 必须在class.h中填加//GROVE_NAME注释行
-  * 必须在class.h中填加//IF_TYPE注释行, 接口类型可以是{GPIO, PWM, ANALOG, I2C, UART}
-  * 必须在class.h中填加//IMAGE_URL注释行
-  * class封装中所有对外开放的读函数必须以read_打头
-  * class封装中所有对外开放的写/配置函数必须以write_ 打头
-  * class封装中构造函数的参数只能是硬件相关的,例如pin脚, 除硬件外所有配置均通过write写入
-  * class封装中构造函数的参数按接口类型不同,分别有固定参数,参下一节"构造函数参数"
-  * 第一层及第二层封装中所有非对外开放的函数/内部函数均以下划线打头
-  * 所有read/write函数返回类型为bool
-  * 所有read函数的输出数值均通过指针向外透出, 参数个数不限
-  * 所有write函数参数个数不能超过4个
-  * class封装中所有对外开放成员方法的参数数值类型支持{int, float, int8_t, uint8_t, int16_t, uint16_t, int32_t, uint32_t}及他们的指针型，指针类型是输出型参数（如read方法的输出），非指针类型是输入型参数（如read方法的输入参数和write方法的输入参数）
-  * class封装中所有对外开放的写方法的参数数据类型还（实验性）支持字符串类型“char *“，但限制为：只能有1个字串参数，且是最后一个参数，字串长度最大256
-  * 事件绑定函数的命名格式必须为EVENT_T * attach_event_reporter_for_\[event_name\](CALLBACK_T), 才能被脚本扫到
-  * 事件绑定函数EVENT_T * attach_event_reporter_for_\[event_name\]必须返回事件变量的指针
-  * 每一个Grove只能绑定一种event
-  * 异常原因查询函数格式为：char *get_last_error()，若驱动中实现了此函数，当读写函数调用因异常而返回false时，会将此函数返回值所指向的字符串作为出错信息返回给云端调用，需要注意的是，字符串需要存储在RAM中。
+A compatible module driver can be scanned by the server and be integrated into the online compilation service. The driver contributed by seeedstudio is written on top of [suli](https://github.com/Seeed-Studio/Suli) - which is the HAL for various hardwares, here it's for esp8266 wifi soc. The bottom level of HAL is based on the [esp8266 Arduino project](https://github.com/esp8266/Arduino), thank you [igrr](https://github.com/igrr) and the contributors for that project.
+
+Suli is currently in beta version and for internal usage, thus lack of documentations. It's easy to understand but if you feel not, you can definitely use the official SDK provided by espresso. The version of espresso SDK used by Wio Link is 1.4.1.
+
+The only difference between writing a Wio Link compatible driver and writing an Arduino compatible driver is that, you need to follow some rules to write the header file. It is for the scanning script to process it correctly. If you want to know more about the scanning process, please have a look at the "scan_drivers.py" source file.
+
+## Convention
+  * Detailed file header with author email and license declaration
+  * MIT License
+  * Detailed function comment
+  * Functions that serve for Constructor should start with the captial letter with Camel convention, e.g. MyClass
+  * Functions and variables would be small cases concated with underscore, e.g. my_funtion, my_var
+  * Indent with 4 spaces, no TAB
+  * The best to use the standard data type with explicit length, e.g. int16_t, uint32_t
+
+
+## Rules for Writing Compatible Module Driver
+
+* File and directory naming
+  * Small cases concated with underscore, if the driver is for grove modules, start with "grove_", e.g. grove_3axis_acc.h / grove_light_sensor.h / grove_nfc.h / grove_nfc (dir)
+  * Recommend only one .h file, if more than one, the .h file end with "_class.h" will be searched first
   
-* read/write函数的注释
-  * 按规范书写的函数注释将会被扫描脚本扫到，并在节点resource资源页打印
-  * 函数注释的主要作用是解释函数的作用及每个参数的含义及取值范围
-  * 正确的注释如下所示，需要注意的是：
-    - @para 参数解释需在一行内完成
-    - 注释以/**开始， 以\*/结束
-    - description可多行
+* Rules for .h file (see grove_example/grove_example.h for an example)
+  * Must include a comment line that starts with "//GROVE_NAME" to specify the module name (even not a grove module), e.g. "//GROVE_NAME    the-module-name"
+  * Must include a comment line that starts with "//IF_TYPE" to specify the interface type, the value can be one of {GPIO, PWM, ANALOG, I2C, UART}, e.g. "//IF_TYPE    GPIO"
+  * Must include a comment line that starts with "//SKU" to specify a unique id of this module. For grove modules, this should be the sou number, while for other modules this can be a UUID string.
+  * Must include a comment line that start with "//IMAGE_URL" to specify the URL of an image for this module.
+  * Must declare a class for this module
+  * The only parameter(s) of the construct function should be hardware related, e.g. PIN number
+  * The parameters' name of the construct function should follow the rule, refer to the next section "Parameters name of constructor"
+  * All exposed output functions must be public and starts with "read_"
+  * All exposed input/config functions must be public and starts with "write_"
+  * All exposed input/output functions must return bool type
+  * Private or internal functions MUST NOT start with "read\_" or "write\_"
+  * All outputs of read_ functions must be returned with pointer data type, no limit to numbers.
+  * read_ functions can be called with parameters too, the discrimination of input and output parameters is whether or not it's a pointer data type. Pointer type is for output parameters.
+  * The number of parameters for write/config functions MUST NOT exceed 4
+  * The number of input parameters for read_ functions MUST NOT exceed 4
+  * The data type of the parameters of expose functions should be one of {int, float, int8_t, uint8_t, int16_t, uint16_t, int32_t, uint32_t} and their pointer type. The pointer type is for outputting while the non-pointer type is for inputing (e.g. parameters for write_ functions and input parameters for read_ functions)
+  * write_ functions support "char *" input parameters, but the limit is, only one "char *" parameter and MUST BE THE LAST PARAMETER and max length is 256
+  * The format of event binding functions must be "EVENT_T * attach_event_reporter_for_\[event_name\](CALLBACK_T)", so that the functions can be scanned by the script
+  * If an exposed function returned false, the error message can be collected. The error collection is done by the framework calling "char \*get_last_error()" to get the string pointer. To describe the error message, you can declare a class member "char \*error_desc" and assign a string to error_desc. And simply implement get_last_error like this: char \*get_last_error() { return error_desc; };
+
+  
+  
+* Parameters name of constructor
+  * GPIO module: the constructor parameter signature is (int pin)
+  * ANALOG module: the constructor parameter signature is (int pin)
+  * I2C module: the constructor parameter signature is (int pinsda, int pinscl)
+  * UART module: the constructor parameter signature is (int pintx, int pinrx)
+  
+  
+* Comment for read\_/write\_ function
+  * The function comment can be scanned into documentation which will be displayed in an API reference page
+  * The function comment include two section, 1st is general description for this function, 2nd part is the description for parameters
+  * The format of comment should be as following:
+    - comment starts with "/\*\*" and end up with "\*/"
+    - general description can be multiple lines
+    - @para description should finished in one line
+
     
 >     /**
->      * set or reset or clear the led strip with a specified color
+>      * general description here
 >      * multiline description is allowed
 >      * 
->      * @param total_led_cnt - the total count of this strip, max: 60(too many leds will cause the power unstable)
+>      * @param total_led_cnt - the total count of this strip, max: 60
 >      * @param rgb_hex_string - a rgb value in hex format, e.g. AA55CC (without # or 0x)
 >      * 
 >      * @return bool 
@@ -50,25 +73,21 @@
     
 
   
-* 构造函数参数
-  * GPIO类型: 参数为(int pin)
-  * ANALOG类型: 参数为(int pin)
-  * I2C类型: 参数为(int pinsda, int pinscl)
-  * UART类型: 参数为(int pintx, int pinrx)
-  
-## How to test newly written grove driver? (beta, internal use)
 
-###1. Need to scan all the drivers into a database file. 
+  
+## How to self test?
+
+###Step 1. Scan all the drivers into a database file. 
 
 Steps:
 
   * python envirenment is needed
   * cd project root dir (where the script scan_drivers.py lies)
-  * run "python ./scan_drivers.py" in your shell / cmd line
+  * run "python ./scan_drivers.py" in your shell or cmd line
   
 ###2. Test building
   * python envirenment needed
   * gnu make tools needed
   * gnu arm gcc cross-compile tools needed, and modify the path in Makefile if they're not in your PATH env
   * edit the yaml file in users_build/local_user_000000000, [examples here](https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced%20User%20Guide#how-to-edit-connection_configyaml)
-  * run "python ./build_firmware.py" in your shell / cmd line - Check if error happens, the errors from compiling will be printed.
+  * run "python ./build_firmware.py" in your shell or cmd line - Check if error happens, the errors from compiling will be printed.
