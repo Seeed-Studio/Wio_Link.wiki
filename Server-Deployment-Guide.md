@@ -186,3 +186,100 @@ Install the firewall and configure the blocking rules:
     ufw enable
     ufw status
     supervisorctl restart esp8266    #the firewall rules take effect only after restart of server.py
+    
+    
+# 3. Deploy a Local Lean Data Exchange Server
+
+Imagine such an application scenario: The network between users' and Wio Link server (official) is not so smooth but users' application requires the data exchange fast. The user wants to deploy a local server, but the target machine is not a powerful computer, e.g. Raspberry Pi.
+
+In this situation, user can deploy a lean data exchange server locally, but still use the compilation server provided by SEEED.
+
+Wio Link connects servers in two channel. One is for OTA, another is for data query and event delivery. The OTA channel is only used when Wio Link's firmware is being updated. In other time, Wio Link uses data exchange channel to communicate with upper application caller.
+ 
+## 3.1 How to deploy?
+
+step 1) The python env needs to be ready, and then install the python modules.
+
+    pip install tornado
+    pip install pycrypto
+
+step 2) Download file [server_lean.py](https://raw.githubusercontent.com/Seeed-Studio/Wio_Link/master/server_lean.py)
+
+step 3) If you want to encrypt the communication, a web sever is still needed to serve as the front-end. Refer to [#1.1](Server-Deployment-Guide#11-get-apache-ready-as-the-frond-end). In a trusted LAN network, you can leave the server exposed.
+
+## 3.2 How to start the lean server?
+
+The lean server can run in two modes: online mode and offline mode. If it works in the online mode, at the beginning of startup process, the server will connect to the Main Server (OTA server, where the user information and nodes information are stored) to pull down the nodes information including the encryption keys. Then store these information in a local file for offline use. If the server works in the offline mode, it reads in the stored information at the beginning.
+
+**Change the configuration**
+
+```python
+########################################
+#Configurations
+#Set the OTA server which is used by the Wio Links
+#This script will connect to OTA server to fetch node informations.
+#Options: china, international, custom
+OTA_SERVER='china'
+#Set the address of the OTA server if OTA_SERVER is set to 'custom'
+#Only applies when OTA_SERVER='custom'
+CUSTOM_OTA_SERVER_ADDR='https://192.168.31.126'
+
+#Set the accounts which will be used when logging in the OTA server
+#Set each account with a key-value pair in which the pattern is email:password
+ACCOUNTS={'email@example.com':'password', 'email2@example.com':'password'}
+```
+
+**Start the server**
+
+Online mode:
+
+    python ./server_lean.py &
+
+Offline mode:
+
+    python ./server_lean.py --mode=offline &
+    
+## 3.3 How to tell the node to connect the lean server?
+
+step 1) Open the mobile app and navigate to the login screen. Log out first if you already logged in.
+
+step 2) Tap "Switch Region" to select which compilation server you want to use.
+
+![image](http://www.seeedstudio.com/wiki/images/thumb/5/55/IMG_4246.PNG/337px-IMG_4246.PNG)
+
+step 3) Tap "Switch Region" again to select "Custom", in the server address setup screen, change the IP address of "Data Exchange Server IP Address". Tap "Done" to save.
+
+![image](http://www.seeedstudio.com/wiki/images/thumb/b/b1/IMG_4247.PNG/337px-IMG_4247.PNG)
+
+step 4) Type in the email and password and tap "Sign In"
+
+step 5) Add a node ([guide](https://youtu.be/P_SO_a6X-y0)). The node's status led may indicate that it failed to connect the server. It's not a problem because the lean server hasn't pulled the information of this node.
+
+step 6) Start the lean server into online mode. Stop it first if already started.
+
+Every time a new node is added, you need to stop and start the lean server with online mode to pull the node's information. Once the node information has been pulled, you can run the lean server with offline mode.
+
+
+step 7) Reset the node with reset button.
+
+
+## 3.4 How to Use the URLs?
+
+The URLs showed in resource page are produced in the assumptions that the data exchange server and OTA server are the same. To call the APIs from a lean server, you need to replace the domain / IP address part of the URL with the address of your lean server. 
+
+Example:
+
+    https://cn.iot.seeed.cc/v1/node/GroveButtonDigital0/pressed?access_token=625d7649cfe7d68baedddfbc45442158
+    
+change to 
+
+    http://192.168.31.2:8080/v1/node/GroveButtonDigital0/pressed?access_token=625d7649cfe7d68baedddfbc45442158
+    
+or use apache as the front-end with SSL enabled:
+
+    https://192.168.31.2/v1/node/GroveButtonDigital0/pressed?access_token=625d7649cfe7d68baedddfbc45442158
+
+
+
+
+
