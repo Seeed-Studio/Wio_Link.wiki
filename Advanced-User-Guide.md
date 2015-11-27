@@ -31,9 +31,9 @@ The BLUE led is the indicator led. It has the following blink patterns:
 
 
 
-### 3. Process of Connecting to Cloud
+### 3. Process of Connecting to Server
 
-Assuming that user has finished the configure operation and Wio Link can join WiFi router now, the following are steps Wio Link will take to connect to the Could:
+Assuming that user has finished the configure operation and Wio Link can join WiFi router now, the following are steps Wio Link will take to connect to the server:
 
 ![](http://www.seeedstudio.com/wiki/images/7/7a/QQ20151027-0.png)
 
