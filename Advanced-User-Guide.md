@@ -1,5 +1,18 @@
 ### 1. About The Board
 
+Wio Link is designed to simplify your IoT development. It is an ESP8266 based Wi-Fi development board for you to create IoT applications with open-source, plug and play electronics, mobile APPs and RESTful APIs.
+![](https://ksr-ugc.imgix.net/assets/004/976/751/7d273f1694c9c37b446ae820ea49c92a_original.jpg?v=1448431948&w=680&fit=max&auto=format&q=92&s=d0c984a9f958d807035d12c045619660)
+
+* Input Voltage：Battery holder: 3.4~4.2V; MICRO USB: 5V 
+* Output DC Current: VCC: 1000mA MAX 
+* Operating Voltage : 3.3V 
+* Charge Current: 500mA MAX 
+* Flash Memory: 4MByte  
+* Size:  55mm*48mm 
+* Weight: 26g
+* CE/FCC/IC Certified
+
+
 ### 2. LED Blink Patterns
 
 The RED led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the RED led will blink while downloading firmware.
@@ -20,7 +33,7 @@ The BLUE led is the indicator led. It has the following blink patterns:
 
 ### 3. Process of Connecting to Cloud
 
-Assuming that user has finished the configure operation and Pion One can join WiFi router now, the following are steps Pion One will take to connect to the Could:
+Assuming that user has finished the configure operation and Wio Link can join WiFi router now, the following are steps Wio Link will take to connect to the Could:
 
 ![](http://www.seeedstudio.com/wiki/images/7/7a/QQ20151027-0.png)
 
@@ -72,7 +85,7 @@ GET /GrovePIR/approach
 
 ```
 
-### 5. Repair Bricked Pion One
+### 5. Repair Bricked Wio Link
 
 Follow the steps below:
 
@@ -93,13 +106,13 @@ Follow the steps below:
 After this, you may add this node as a new one to your account with the mobile App.
 
 
-### 6. Use Pion One Offline
+### 6. Use Wio Link Offline
 
-#### 6.1 Use Pion One as Arduino
+#### 6.1 Use Wio Link as Arduino
 
 Please refer to https://github.com/esp8266/Arduino
 
-#### 6.2 Use Pion One's SDK and Program in Arduino-Style
+#### 6.2 Use Wio Link's SDK and Program in Arduino-Style
 
 The whole project's source code provides a good framework to native program instead of programing directly based on SDK. The benefits are:
 
@@ -112,7 +125,7 @@ The whole project's source code provides a good framework to native program inst
 
 1. Download the whole project
 2. Enter users_build/local_user_00000000000000000000
-3. Programe. Edit Demo.cpp or you can rename Demo.cpp into anyname.cpp with setup and loop function remained, you can also create new header files and source files in this directory. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project.
+3. Programe. Edit Main.cpp, you can also create new header files and source files in this directory. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project.
 4. Finally execute '../../build_firmware.py'
 
 ##### How to use the build-in grove drivers
