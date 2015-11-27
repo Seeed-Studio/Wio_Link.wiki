@@ -194,7 +194,7 @@ Imagine such an application scenario: The network between users' and Wio Link se
 
 In this situation, user can deploy a lean data exchange server locally, but still use the compilation server provided by SEEED.
 
-Wio Link connects servers in two channel. One is for OTA, another is for data query and event delivery. The OTA channel is only used when Wio Link's firmware is being updated. In other time, Wio Link uses data exchange channel to communicate with upper application caller.
+Wio Link connects servers in two channels. One is for OTA, another is for data query and event delivery. The OTA channel is only used when Wio Link's firmware is being updated. In other time, Wio Link uses data exchange channel to communicate with upper application caller.
  
 ## 3.1 How to deploy?
 
@@ -205,7 +205,7 @@ step 1) The python env needs to be ready, and then install the python modules.
 
 step 2) Download file [server_lean.py](https://raw.githubusercontent.com/Seeed-Studio/Wio_Link/master/server_lean.py)
 
-step 3) If you want to encrypt the communication, a web sever is still needed to serve as the front-end. Refer to [#1.1](Server-Deployment-Guide#11-get-apache-ready-as-the-frond-end). In a trusted LAN network, you can leave the server exposed.
+step 3) If you want to encrypt the communication, a web sever is still needed to serve as the front-end. Refer to [#1.1](Server-Deployment-Guide#11-get-apache-ready-as-the-frond-end). In a trusted LAN network, you can leave the server exposed. This means you only need one single file server_lean.py.
 
 ## 3.2 How to start the lean server?
 
