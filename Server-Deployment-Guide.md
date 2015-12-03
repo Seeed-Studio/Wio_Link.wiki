@@ -2,7 +2,7 @@
 
 ## 1.1 Get apache ready as the frond-end
 
-We need the API calls ssl security enhenced. Apache's https support is production verified. Also, Apache is mostly default installed at linux servers, and port 80 is used by apache. So if we want to the APIs exposed to the standard 80/443 port, We need apache to be the reverse-proxy for pion one server.
+We need the API calls ssl security enhenced. Apache's https support is production verified. Also, Apache is mostly default installed at linux servers, and port 80 is used by apache. So if we want to the APIs exposed to the standard 80/443 port, We need apache to be the reverse-proxy for Wio Link server.
 
 ### 1.1.1 Enable SSL for apache
 
@@ -39,6 +39,8 @@ Save and restart the apache server: sudo service apache2 restart
 
     docker pull killingjacky/pion-one-server
     docker images
+
+Note: please dont be weird about the name of the Docker image. Pion One is the former name of Wio Link.
 
 ## 1.3 Start the container
 
