@@ -13,13 +13,9 @@ Wio Link is designed to simplify your IoT development. It is an ESP8266 based Wi
 * CE/FCC/IC Certified
 
 
-### 2. LED Blink Patterns
+### 2. Status LEDs
 
-The RED led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the RED led will blink while downloading firmware.
-
-By default, the firmware uses UART1 as the debug messaging console, so the RED led will also blink when there's something printed out of UART1.
-
-The BLUE led is the indicator led. It has the following blink patterns:
+The BLUE led is the network status indicating led. It has the following blink patterns:
 
 * breathing - Under configuration mode
 * blink twice quickly then off 1s - requesting IP address from router
@@ -28,7 +24,10 @@ The BLUE led is the indicator led. It has the following blink patterns:
 * on constantly - the node is dead for not getting IP or not connecting to server.
 * blink quickly (on 100ms then off 100ms) - OTA 
 
+Note: The BLUE led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the BLUE led will blink while downloading firmware.
 
+
+The RED led is another status led which indicates the power status of Grove modules. All the six Grove interface's VCC converge together and can be controlled with GPIO 15. When the node is asked to go deep sleep mode, users can chose to configure if or not to power the Grove modules during sleep. The RED led will light on when Grove modules are powered and will go off when Grove modules aren't powered.
 
 
 ### 3. Process of Connecting to Server
