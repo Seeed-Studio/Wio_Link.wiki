@@ -24,7 +24,7 @@ The BLUE led is the network status indicating led. It has the following blink pa
 * on constantly - the node is dead for not getting IP or not connecting to server.
 * blink quickly (on 100ms then off 100ms) - OTA 
 
-Note: The BLUE led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the BLUE led will blink while downloading firmware.
+Note: The BLUE led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the BLUE led will blink while downloading firmware. After startup the GPIO2 will be configured as a GPIO not TX of UART1.
 
 
 The RED led is another status led which indicates the power status of Grove modules. All the six Grove interface's VCC converge together and can be controlled with GPIO 15. When the node is asked to go deep sleep mode, users can chose to configure if or not to power the Grove modules during sleep. The RED led will light on when Grove modules are powered and will go off when Grove modules aren't powered.
@@ -38,9 +38,9 @@ Assuming that user has finished the configure operation and Wio Link can join Wi
 
 ### 4. Debug Console
 
-The GPIO2 is the TX of UART1 (UART1 only has TX). So if you want to view the debug messages, connect the GPIO2 to a UART RX port, then configure the baud rate to 74880.
+The GPIO2 is the TX of UART1 (UART1 only has TX). UART1 is used as the default console of ESP8266 SDK. So the bootloader's debugging messages will be printed at UART1 when booting up. If you want to view the debugging messages, connect the GPIO2 to a UART RX port, then configure the baud rate of your terminal software to 74880.
 
-The printed debug messages will be something like this:
+The printed debugging messages will be something like this:
 
 ```c
 load 0x40100000, len 1396, room 16 
@@ -61,28 +61,9 @@ csum 0xc0
 jump to run user1 @ 1000
 
 Rüþ
-
-
-Boot reason: 1
-Node name: esp8266_node
-Chip id: 0x0000a43e
-Free heap size: 11944
-Private key: 3fbb718166476e8d2e8b5b87bdfa785a
-Node SN: c3c60c0cf3720fec7d599c0e41065232
-start to establish network connection.
-connect to ssid xxxxxxxx with passwd xxxxxxxx
-Wait getting ip, state: CONNECTING
-Wait getting ip, state: CONNECTING
-Wait getting ip, state: CONNECTING
-Wait getting ip, state: CONNECTING
-Done. IP: 192.168.18.224
-main_connection_init.
-main conn connected
-confirm hello: 1 
-handshake done, keep-alive
-GET /GrovePIR/approach
-
 ```
+
+After the firmware is booted up, it will use GPIO2 to drive the status led.
 
 ### 5. Repair Bricked Wio Link
 
@@ -188,4 +169,4 @@ By default, it will compile both user1.bin and user2.bin. To speed up the compil
 ##### Notes
 
 1. Never delay the loop over 20ms, that will cause the watchdog timeout
-2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2.
+2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2. You need to change the macro in user_config.h: #define ENABLE_DEBUG_ON_UART1  1. This will enable console output but also will disable the BLUE status led.
