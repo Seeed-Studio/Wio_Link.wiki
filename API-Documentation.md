@@ -233,6 +233,16 @@ response:
 {"status": 200, "msg": "Grove_Relay:\r\n  name: Grove_Relay\r\n  construct_arg_list:\r\n    pin: 12\r\n"}
 ```    
  
+##### POST /v1/node/setting/dataxserver
+
+> Access through OTA Server
+
+Change the data exchange server for a specific node. This API will cause the node reboot once. After rebooted, the node will interact with the configured data exchange server for data and event transmission. And the configured data exchange server will be displayed in the result of nodes/list API.
+
+    url -X POST https://iot.seeed.cc/v1/node/setting/dataxserver/192.168.31.2?access_token=d6d68b4b6b43f213569f5832dd8277b2
+
+
+
 ### Node Event API (use Websocket)
 
 ##### connect wss://iot.seeed.cc/v1/node/event
