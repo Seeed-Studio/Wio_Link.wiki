@@ -188,6 +188,25 @@ response:
 
     {"status": 205, "msg": "failure reason here."}   #if driver tells the fail reason
 
+##### POST /v1/node/pm/sleep
+##### POST /v1/node/pm/sleep_all
+
+> Access through Data Exchange Server
+
+Put the node into deep sleep mode in which the whole chip including WiFi sub-system will be shut down, with or without the Grove modules power on. 
+
+The sleep will not be intermittently triggered. You need to call the sleep API every time you want the node to sleep. You can continue to send GET/POST requests after a sleep command has been executed, the node will return a 404 status code and a message saying it's offline. Then the node wake up and join the router within about 5 seconds. You do some stuff and put the node into sleep again.
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "sleep_time_sec=5" https://iot.seeed.cc/v1/node/pm/sleep_all
+
+or
+
+    curl -X POST https://iot.seeed.cc/v1/node/pm/sleep/5?access_token=d6d68b4b6b43f213569f5832dd8277b2
+
+response:
+
+    {"status": 200, "msg": "ok, deep sleep"}
+
 ##### GET /v1/node/resources
 
 > Access through OTA Server
