@@ -113,11 +113,13 @@ or
 
     {"status":"Failed", "msg":"Fail cause"}
 
-### Node property call APIs
+### Single node APIs
 
 > Access with Node Token
 
 ##### GET /v1/node/.well-known
+
+> Access through Data Exchange Server
 
 ".well-known" API prints all the available resources on that node. This API needs the node online.
 
@@ -141,6 +143,8 @@ The items on the right of the right arrow "->" are the properties that you can r
 
 ##### GET /v1/node/GroveInstanceName/Property/[Arg1[/arg2]]
 
+> Access through Data Exchange Server
+
 Read a specified property of a specified grove instance on that node, returns the json expression of the property.
 
 Note: Get to know the type of arguments with .well-known API output
@@ -160,6 +164,8 @@ response:
     {"status": 205, "msg": "error description here."}   #if driver tells the error reason
 
 ##### POST /v1/node/GroveInstanceName/Property-or-Method-or-Action/
+
+> Access through Data Exchange Server
 
 Write or set the value to a specified property/method/action of a specified grove instance on that node. By writting, you can pass data down to the grove hardware ,or trigger an action, or do some configuration onto the hardware.
 
@@ -184,6 +190,8 @@ response:
 
 ##### GET /v1/node/resources
 
+> Access through OTA Server
+
 This API shows a web page that displays the APIs available.
 
     curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/resources
@@ -193,6 +201,8 @@ response:
 A web page.   
  
 ##### GET /v1/node/config
+
+> Access through OTA Server
 
 This API let user retrieve the last config file which is in the format of yaml. 
 
