@@ -130,6 +130,7 @@ In this way, you can just copy the files under the grove's folder into users_bui
 Digital IO:
 
     GroveRelay:
+        sku: 103020005
         name: Grove_Relay
         construct_arg_list:
             pin: 14
@@ -137,6 +138,7 @@ Digital IO:
 Analog:
 
     GroveAirQ:
+        sku: 101020078
         name: Grove - Air Quality Sensor
         construct_arg_list:
             pin: 17
@@ -144,14 +146,19 @@ Analog:
 I2C：
 
     GroveCompass111:
+        sku: 101020034
         name: Grove-3Axis Compass
         construct_arg_list:
             pinsda: 4
             pinscl: 5
 
-The 1st line is the grove instance name, it takes legal characters same as C variables.
+The 1st line is the grove's sku number, it can be the real SKU nunber as showed in seeedstudio.com/bazzar or a uuid.
+sku should be copied from the //SKU line in grove driver's header file. It will be used to search the driver files in the first order.
 
-name tag should be copied from the //GROVE_NAME line in grove driver's header file. It will be used to search the driver files.
+
+The 2st line is the grove instance name, it takes legal characters same as C variables.
+
+name tag should be copied from the //GROVE_NAME line in grove driver's header file. It will be used to search the driver files if sku is not specified.
 
 
 ##### How to compile
