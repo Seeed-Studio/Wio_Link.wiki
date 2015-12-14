@@ -29,6 +29,7 @@ Note: The BLUE led is attached to GPIO2 which is also the TX pin of UART1. When 
 
 The RED led is another status led which indicates the power status of Grove modules. All the six Grove interface's VCC converge together and can be controlled with GPIO 15. When the node is in deep sleep mode, all the grove modules lose their power too. The RED led will light on when Grove modules are powered and will go off when Grove modules aren't powered.
 
+Note 2: The description here for status leds are not applicable for the hardware in engineering prototype version. For engineering prototype, BLUE and RED reverse.
 
 ### 3. Process of Connecting to Server
 
