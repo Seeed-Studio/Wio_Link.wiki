@@ -27,7 +27,7 @@ The BLUE led is the network status indicating led. It has the following blink pa
 Note: The BLUE led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the BLUE led will blink while downloading firmware. After startup the GPIO2 will be configured as a GPIO not TX of UART1.
 
 
-The RED led is another status led which indicates the power status of Grove modules. All the six Grove interface's VCC converge together and can be controlled with GPIO 15. When the node is asked to go deep sleep mode, users can chose to configure if or not to power the Grove modules during sleep. The RED led will light on when Grove modules are powered and will go off when Grove modules aren't powered.
+The RED led is another status led which indicates the power status of Grove modules. All the six Grove interface's VCC converge together and can be controlled with GPIO 15. When the node is in deep sleep mode, all the grove modules lose their power too. The RED led will light on when Grove modules are powered and will go off when Grove modules aren't powered.
 
 
 ### 3. Process of Connecting to Server
@@ -63,22 +63,22 @@ jump to run user1 @ 1000
 Rüþ
 ```
 
-After the firmware is booted up, it will use GPIO2 to drive the status led.
+After the firmware is booted up, it will use GPIO2 to drive the status led. There's a method to enable debug message printing: change ENABLE_DEBUG_ON_UART1 to 1, but this will subsequently disable the network status led.
 
 ### 5. Repair Bricked Wio Link
 
 Follow the steps below:
 
 1. Download files:
-    1. Flash tool: http://bbs.espressif.com/download/file.php?id=385 (only works with Windows)
+    1. Flash tool: http://bbs.espressif.com/download/file.php?id=856 (only works with Windows)
     2. Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
     3. Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
 2. Unzip .rar and .zip files
 3. Install the driver for CP2102 ( Windows 7+ may install automatically) 
-4. Open ESP FLASH DOWNLOAD TOOL V1.2
+4. Open ESP FLASH DOWNLOAD TOOL
 5. Configure like picture below
 6. Click START
-7. Press and hold FUNCTION key then press RESET key, then release both
+7. Press and hold FUNCTION key, then press RESET key, then release both
 8. The download should begin, if not, please redo step 6~7.
 
 ![](http://www.seeedstudio.com/wiki/images/7/7d/Esp_flash_download_tool_cinfig.png)
@@ -105,22 +105,20 @@ The whole project's source code provides a good framework to native program inst
 
 1. Download the whole project
 2. Enter users_build/local_user_00000000000000000000
-3. Programe. Edit Main.cpp, you can also create new header files and source files in this directory. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project.
-4. Finally execute '../../build_firmware.py'
+3. Programe. Edit Main.cpp, you can also create new header files and source files in this directory. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project. Including of Grove driver's header file will not need your modification of Makefile, the include path will be handled by the default Makefile in the background.
+4. Compile. Please refer to "How to compile" in the section below.
 
 ##### How to use the build-in grove drivers
 
-You can use the grove drivers in two ways.
+There are two ways to get grove driver compiled into the firmware.
 
-No.1 is to let the grove invoked as Web of Thing, you can call the API endpoints through the server
+No.1 is to edit connection_config.yaml. See "How to edit connection_config.yaml" below. 
 
-To set the server ip address, you can perform a one time configuration with the mobile App, after this, the server's ip address has been stored in the flash until reflash esp_init_data_default.bin. The second method to change the server's ip address is to modify the source code. To do this, search "EEPROM.getDataPtr() + EEP_OTA_SERVER_IP" and "EEPROM.getDataPtr() + EEP_DATA_SERVER_IP" in the whole project and replace them with your ip address (deploy a private server or use seeed's servers).
+This is also how the drag-n-drop configuration works. After being added into connection_config.yaml, the grove will be virtualized into web of things with many APIs exposed.
 
-With server ip set, edit connection_config.yaml. See "How to edit connection_config.yaml" below.
+No.2 is to use the grove drive as native code.
 
-No.2 is to use the grove drive as native code
-
-In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000.
+In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000. In this way, the grove will not be acting as web of things. The grove drivers are only function resources which can be called by your code.
 
 ##### How to edit connection_config.yaml
 
@@ -157,16 +155,35 @@ name tag should be copied from the //GROVE_NAME line in grove driver's header fi
 
 ##### How to compile
 
-There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. It also reads in connection_config.yaml to determine which grove driver should be compiled and generates required files for compilation based on grove_drivers.json. grove_drivers.json is a database of all the grove drivers and can be regenerated by execute '../../scan_drivers.py'.  
+There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. It also reads in connection_config.yaml to determine which grove driver should be compiled and generates required files for compilation based on grove_drivers.json. grove_drivers.json is a database of all the grove drivers and can be regenerated by script scan_drivers.py.  
 
+e.g. Execute from users_build/local_user_00000000000000000000 :
     ../../scan_drivers.py
 
-By default, it will compile both user1.bin and user2.bin. To speed up the compiling, you can export DEV environment variable to 1 to avoid compile user2.bin.
+By default, build_firmware.py will compile both user1.bin and user2.bin. In some developing cases, you just want to compile user1.bin or user2.bin, you can do this by:
 
-    export DEV=1
-    ../../build_firmware.py
+    ../../build_firmware.py 1
+    or
+    ../../build_firmware.py 2
 
-##### Notes
+In detail the script build_firmware.py accepts several parameters in the order showed below:
+
+    ../../build_firmware.py APP_NUM USER_ID NODE_SN NODE_NAME
+
+Default values for those parameters:
+
+APP_NUM: ALL
+USER_ID: local_user
+NODE_SN: 00000000000000000000
+NODE_NAME: esp8266_node
+
+scan_drivers.py will also pre-build all the common source codes into static library except for the exclusive codes in node's build directory. This will speed up the compilation process significantly. But in the driver dev stage, you may not want to do the 2 steps testing build (scan_drivers.py -> build_firmware.py) again and again. You may want every compilation done from source code. You get this by modifying build_firmware.py:
+
+    ALWAYS_BUILD_FROM_SRC = True    #around line #32
+
+After the driver is developed and fully tested, change ALWAYS_BUILD_FROM_SRC back to False to enable the acceleration for firmware build. 
+
+##### Programming Notes
 
 1. Never delay the loop over 20ms, that will cause the watchdog timeout
 2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2. You need to change the macro in user_config.h: #define ENABLE_DEBUG_ON_UART1  1. This will enable console output but also will disable the BLUE status led.
