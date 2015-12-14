@@ -147,7 +147,6 @@ I2C：
 
     GroveCompass111:
         sku: 101020034
-        name: Grove-3Axis Compass
         construct_arg_list:
             pinsda: 4
             pinscl: 5
@@ -158,7 +157,7 @@ sku should be copied from the //SKU line in grove driver's header file. It will 
 
 The 2st line is the grove instance name, it takes legal characters same as C variables.
 
-name tag should be copied from the //GROVE_NAME line in grove driver's header file. It will be used to search the driver files if sku is not specified.
+name tag should be copied from the //GROVE_NAME line in grove driver's header file. It will be used to search the driver files if sku is not specified. If sku is specified, the name tag is ignored by the searching process.
 
 
 ##### How to compile
