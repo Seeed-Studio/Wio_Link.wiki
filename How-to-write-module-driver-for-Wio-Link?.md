@@ -2,7 +2,7 @@
 
 A compatible module driver can be scanned by the server and be integrated into the online compilation service. The driver contributed by seeedstudio is written on top of [suli](https://github.com/Seeed-Studio/Suli) - which is the HAL for various hardwares, here it's for esp8266 wifi soc. The bottom level of HAL is based on the [esp8266 Arduino project](https://github.com/esp8266/Arduino), thank you [igrr](https://github.com/igrr) and the contributors for that project.
 
-Suli is currently in beta version and for internal usage, thus lack of documentations. It's easy to understand but if you feel not, you can definitely use the official SDK provided by espresso. The version of espresso SDK used by Wio Link is 1.4.1.
+Suli is currently in beta version and for internal usage, thus lack of documentations. It's easy to understand but if you feel not, you can definitely use the official SDK provided by espresso and the ESP8266 Arduino APIs. The version of espresso SDK used by Wio Link is 1.4.1.
 
 The only difference between writing a Wio Link compatible driver and writing an Arduino compatible driver is that, you need to follow some rules to write the header file. It is for the scanning script to process it correctly. If you want to know more about the scanning process, please have a look at the "scan_drivers.py" source file.
 
@@ -86,10 +86,20 @@ Steps:
   * python envirenment is needed
   * cd project root dir (where the script scan_drivers.py lies)
   * run "python ./scan_drivers.py" in your shell or cmd line
+
+You do not need to rerun the scanning if you haven't changed the header file of the driver(s).
   
-###2. Test building
+###Step 2. Test building
+
+#### With command line
   * python envirenment needed
   * gnu make tools needed
-  * gnu arm gcc cross-compile tools needed, and modify the path in Makefile if they're not in your PATH env
-  * edit the yaml file in users_build/local_user_000000000, [examples here](https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced%20User%20Guide#how-to-edit-connection_configyaml)
-  * run "python ./build_firmware.py" in your shell or cmd line - Check if error happens, the errors from compiling will be printed.
+  * gnu arm gcc cross-compile tools needed, and set them in the PATH env variable
+  * cd users_build/local_user_000000000, edit the yaml file in users_build/local_user_000000000, [examples here](https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced%20User%20Guide#how-to-edit-connection_configyaml). Add the grove driver you developing into the yaml file with this guide: https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced-User-Guide#how-to-edit-connection_configyaml
+  * run "python ../../build_firmware.py" with this guide: https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced-User-Guide#how-to-compile .   Check if error happens, the errors from compiling will be printed.
+
+#### With Mobile App
+
+  After step1 is done, the grove will be listed in the mobile app. Then you can drag this developing module onto some grove interface, then tap "Update Firmware" to test building. Please keep one thing in mind that every time you changed the driver's source code, you need to rerun the scanning process introduced in Step 1 to rebuild the static library which includes the compiled objects of all the grove drivers' code. To avoid this boring rescanning stuff, you can also modify the ALWAYS_BUILD_FROM_SRC variable in build_firmware.py  to force the build always done on source code.
+
+
