@@ -64,7 +64,7 @@ jump to run user1 @ 1000
 Rüþ
 ```
 
-After the firmware is booted up, it will use GPIO2 to drive the status led. There's a method to enable debug message printing: change ENABLE_DEBUG_ON_UART1 to 1, but this will subsequently disable the network status led.
+After the firmware is booted up, it will use GPIO2 to drive the status led. There's a method to enable debug message printing: change ENABLE_DEBUG_ON_UART1 (in user_config.h) to 1, but this will subsequently disable the network status led.
 
 ### 5. Repair Bricked Wio Link
 
