@@ -189,15 +189,16 @@ response:
     {"status": 205, "msg": "failure reason here."}   #if driver tells the fail reason
 
 ##### POST /v1/node/pm/sleep
-##### POST /v1/node/pm/sleep_all
 
 > Access through Data Exchange Server
 
-Put the node into deep sleep mode in which the whole chip including WiFi sub-system will be shut down, with or without the Grove modules power on. 
+Put the node into deep sleep mode in which the whole board's power will be shut down except that power of CP2102 if the system is powered by USB.
+
+This will reduce the current consumption of the board to ~10mA if it's powered by micro USB (due to the usb to serial chip CP2102). And the current will drop to ~1mA if the board is powered by battery.
 
 The sleep will not be intermittently triggered. You need to call the sleep API every time you want the node to sleep. You can continue to send GET/POST requests after a sleep command has been executed, the node will return a 404 status code and a message saying it's offline. Then the node wake up and join the router within about 5 seconds. You do some stuff and put the node into sleep again.
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "sleep_time_sec=5" https://iot.seeed.cc/v1/node/pm/sleep_all
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -d "sleep_time_sec=5" https://iot.seeed.cc/v1/node/pm/sleep
 
 or
 
@@ -237,7 +238,7 @@ response:
 
 > Access through OTA Server
 
-Change the data exchange server for a specific node. This API will cause the node reboot once. After rebooted, the node will interact with the configured data exchange server for data and event transmission. And the configured data exchange server will be displayed in the result of nodes/list API.
+Change the data exchange server for a specific node. As the changing will be taken place at the node side, this API needs the node online. This API will cause the node reboot once. After rebooted, the node will interact with the configured data exchange server for data and event transmission. And the configured data exchange server can be queried with the nodes/list API.
 
     curl -X POST https://iot.seeed.cc/v1/node/setting/dataxserver/192.168.31.2?access_token=d6d68b4b6b43f213569f5832dd8277b2
 
