@@ -174,9 +174,9 @@ NODE_SN: 00000000000000000000
 
 NODE_NAME: esp8266_node
 
-scan_drivers.py will also pre-build all the common source codes into static library except for the exclusive codes in node's build directory. This will speed up the compilation process significantly. But in the driver dev stage, you may not want to do the 2 steps testing build (scan_drivers.py -> build_firmware.py) again and again. You may want every compilation done from source code. You get this by modifying build_firmware.py:
+scan_drivers.py will also pre-build all the common source codes into static library except for the exclusive codes in node's build directory. This will speed up the compilation process significantly. But in the driver dev stage, you may not want to do the 2 steps testing build (scan_drivers.py -> build_firmware.py) again and again. You may want every compilation performed from source code. You get this by modifying config.py:
 
-    ALWAYS_BUILD_FROM_SRC = True    #around line #32
+    ALWAYS_BUILD_FROM_SRC = True   
 
 After the driver is developed and fully tested, change ALWAYS_BUILD_FROM_SRC back to False to enable the acceleration for firmware build. 
 
