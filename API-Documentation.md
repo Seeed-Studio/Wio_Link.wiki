@@ -99,7 +99,7 @@ response:
 
 response:
 
-    The contents of database.json as showed 
+    {"status": 200, "msg": "", "drivers": [{"SKU": "104030003", "Files": ["grove_4_digit.cpp", "grove_4_digit.h"], "ClassFile": "grove_4_digit.h", "GroveName": "Grove - 4-Digit Display", "Inputs": {"write_display_point": ["uint8_t display"], "write_display_digits": ["uint8_t start_pos", "char *chars"], "write_clear": [""], "write_display_one_digit": ["uint8_t position", "char *chr"], "write_brightness": ["uint8_t brightness"]}, "Outputs": {}, "ImageURL": "http://www.seeedstudio.com/depot/bmz_cache/3/3a9f79323a82950c12fc7e69fa9fab4d.image.530x397.jpg", "ID": 0, "ClassName": "Grove4Digit", "HasPowerOnFunc": true, "CanGetLastError": true, "InterfaceType": "UART", "HasEvent": false, "IncludePath": "./grove_drivers/grove_4_digit", "HasPowerOffFunc": true, "Events": {}, "ConstructArgList": ["int pintx", "int pinrx"]}]}
 
 ##### GET /v1/scan/status
 
@@ -107,11 +107,12 @@ response:
 
 response:
 
-    {"status":"OK", "msg":"scanned 1 grove drivers at 2015-05-30 00:25:30.229032"}
+    {"status": 200, "msg": "", "scan_status": {"msg": "scanned 40 grove drivers at 2015-12-23 22:56:48.246117", "result": "OK"}}
 
 or
 
-    {"status":"Failed", "msg":"Fail cause"}
+    {"status": 200, "msg": "", "scan_status": {"status":"Failed", "msg":"Fail cause"}}
+    
 
 ### Single node APIs
 
@@ -220,18 +221,34 @@ response:
 
 A web page.   
  
+##### POST /v1/user/download
+
+> Access through OTA Server
+
+This API let user trigger the OTA process, with a configuration description in json format.
+
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/user/download -d '{"board_name": "Wio Link v1.0", "connections":{"UART0": "111020001"}}'
+
+response:
+
+if the OTA is triggered successfully
+
+```json
+{"status": 200, "msg": "", "ota_msg": "Building the firmware..", "ota_status": "going"}
+```    
+ 
 ##### GET /v1/node/config
 
 > Access through OTA Server
 
-This API let user retrieve the last config file which is in the format of yaml. 
+This API let user retrieve the last config file.
 
     curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" https://iot.seeed.cc/v1/node/config
 
 response:
 
 ```json
-{"status": 200, "msg": "Grove_Relay:\r\n  name: Grove_Relay\r\n  construct_arg_list:\r\n    pin: 12\r\n"}
+{"status": 200, "msg": "{\"board_name\": \"Wio Link v1.0\", \"connections\": {\"UART0\": \"111020001\"}}", "type": "json"}
 ```    
  
 ##### POST /v1/node/setting/dataxserver
