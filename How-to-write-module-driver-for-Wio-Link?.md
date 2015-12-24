@@ -95,7 +95,7 @@ You do not need to rerun the scanning if you haven't changed the header file of 
   * python envirenment needed
   * gnu make tools needed
   * gnu arm gcc cross-compile tools needed, and set them in the PATH env variable
-  * cd users_build/local_user_000000000, edit the yaml file in users_build/local_user_000000000, [examples here](https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced%20User%20Guide#how-to-edit-connection_configyaml). Add the grove driver you developing into the yaml file with this guide: https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced-User-Guide#how-to-edit-connection_configyaml
+  * cd users_build/local_user_000000000, edit the json file connection_config.json in users_build/local_user_000000000. Add the grove driver you developing into the json file with this guide: https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced-User-Guide#how-to-edit-connection_configjson
   * run "python ../../build_firmware.py" with this guide: https://github.com/Seeed-Studio/Wio_Link/wiki/Advanced-User-Guide#how-to-compile .   Check if error happens, the errors from compiling will be printed.
 
 #### With Mobile App
