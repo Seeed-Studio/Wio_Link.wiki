@@ -240,7 +240,7 @@ A web page.
 
 This API let user trigger the OTA process, with a configuration description in json format.
 
-    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -H "Content-Type: application/json"  https://iot.seeed.cc/v1/user/download -d '{"board_name": "Wio Link v1.0", "connections":[{"port":"UART0", "sku":"111020001"},{"port":"I2C0", "sku":"xxxxxx"}]}'
+    curl -H "Authorization: token d6d68b4b6b43f213569f5832dd8277b2" -H "Content-Type: application/json"  https://iot.seeed.cc/v1/user/download -d '{"board_name": "Wio Link v1.0", "connections":[{"port":"UART0", "sku":"111020001"},{"port":"I2C0", "sku":"101020050"}]}'
 
 response:
 
