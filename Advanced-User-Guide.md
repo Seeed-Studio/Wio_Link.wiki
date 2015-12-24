@@ -126,7 +126,13 @@ In this way, you can just copy the files under the grove's folder into users_bui
 An example of connection_config.json file:
 
 ```json
-{"board_name": "Wio Link v1.0", "connections": [{"sku": "111020001", "port": "UART0"}, {"sku": "101020050", "port": "I2C0"}]}
+{
+"board_name": "Wio Link v1.0", 
+"connections": [
+    {"sku": "111020001", "port": "UART0"}, 
+    {"sku": "101020050", "port": "I2C0"}
+]
+}
 ```
 
 The value for "board_name" and  "port" comes from this API call: https://github.com/Seeed-Studio/Wio_Link/wiki/API-Documentation#get-v1boardslist
@@ -143,6 +149,10 @@ There's a python script 'build_firmware.py' which helps to compile the project. 
 e.g. Execute from users_build/local_user_00000000000000000000 :
 
     ../../scan_drivers.py
+
+scan_drivers.py will also pre-compile all the grove drivers into a static library file, to skip the pre-compiling part and speed up this operation, you can execute like this:
+
+    ../../scan_drivers.py -k
 
 By default, build_firmware.py will compile both user1.bin and user2.bin. In some developing cases, you just want to compile user1.bin or user2.bin, you can do this by:
 
