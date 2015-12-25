@@ -261,7 +261,7 @@ This API let user retrieve the last config file.
 response:
 
 ```json
-{"status": 200, "msg": "{\"board_name\": \"Wio Link v1.0\", \"connections\": {\"UART0\": \"111020001\"}}", "type": "json"}
+{"status": 200, "msg": {"board_name": "Wio Link v1.0", "connections": {"UART0": "111020001"}}", "type": "json"}
 ```    
  
 ##### POST /v1/node/setting/dataxserver
