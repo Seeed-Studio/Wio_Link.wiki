@@ -11,7 +11,7 @@ There're two kinds of tokens: user token and node token. There's a specification
 ##### Status code and format of the response
 
 - 200 OK - API call successfully executed.
-    - get request succeed:    {“key”: value, “key2”: value2} or [item1, item2, item3]
+    - get request succeed:    {“key”: value, “key2”: value2}
     - post request succeed:    {“result”:”ok”}
 - 400 Bad Request - Wrong Grove/method searching path provided, or wrong parameter for method provided
 - 403 Forbidden - Your access token is not authorized.
@@ -30,7 +30,13 @@ There're two kinds of tokens: user token and node token. There's a specification
 
 response:
 
-    {"status": 200, "msg": "User created", "token": "9L0_ofzPHnan91UQbtcCS4KzCI8BGQk6-OgMOtmnI3Q"}
+```json
+{
+    "token": "JLvvpkpmyMWQCOqUqPd5e4wR2f7wxM7fDmenWuxrcLs"
+}
+```
+
+Note: All the illustrated responses are the succeeded one, the error response is always {“error”: “error message here”} and the HTTP status code.
 
 ##### POST /v1/user/changepassword
 
@@ -38,7 +44,11 @@ response:
 
 response:
 
-    {"status": 200, "msg": "Password changed, new token is given", "token": "aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"}
+```json
+{
+    "token": "aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"
+}
+```
 
 ##### POST /v1/user/retrievepassword
 
@@ -48,7 +58,11 @@ If you forget your password, you can retrieve it by this API. You should specify
 
 response:
 
-    {"status": 200, "msg": "The password has been sent to your email address\n"}
+```json
+{
+    "result": "ok"
+}
+```
 
 
 ##### POST /v1/user/login
@@ -57,7 +71,12 @@ response:
 
 response:
 
-    {"status": 200, "msg": "Logged in", "token": "aKleqQebIsjmQMSCokemtgNXMD4Y7OTe3uyzEL1iwwA"}
+```json
+{
+    "token": "JLvvpkpmyMWQCOqUqPd5e4wR2f7wxM7fDmenWuxrcLs",
+    "user_id": 21
+}
+```
 
 ### Nodes management APIs
 
@@ -69,7 +88,12 @@ response:
 
 response:
 
-    {"status": 200, "msg": "Node created", "node_key": "85a7c2b2fd97c357137414733e65d516", "node_sn": "200d8a94ac5f0905e1fbf9acdfcaba78"}
+```json
+{
+    "node_key": "e3d3b0fe920ddc3c69393fdbf83a2114", 
+    "node_sn": "819554bd9519c94a19cc7fbd32447118"
+}
+```
 
 ##### GET /v1/nodes/list
 
@@ -77,7 +101,26 @@ response:
 
 response:
 
-    {"status": 200, "msg": "", "nodes": [{"node_key": "d6d68b4b6b43f213569f5832dd8277b2", "name": "node_1", "node_sn": "f70fd643b73f0c721b007ce453bafddd"}, {"node_key": "85a7c2b2fd97c357137414733e65d516", "name": "node_2", "node_sn": "200d8a94ac5f0905e1fbf9acdfcaba78"}]}
+```json
+{
+    "nodes": [
+        {
+            "node_key": "e3d3b0fe920ddc3c69393fdbf83a2114",
+            "dataxserver": null,
+            "online": false,
+            "name": "weird name",
+            "node_sn": "819554bd9519c94a19cc7fbd32447118"
+        },
+        {
+            "node_key": "e3da3a2114asdfo9713801adfkjdhfa",
+            "dataxserver": "192.168.31.2",
+            "online": true,
+            "name": "nice name",
+            "node_sn": "1242309jdfjk98087qejljdflkajdsf98"
+        }
+    ]
+}
+```
 
 ##### POST /v1/nodes/rename
 
