@@ -26,7 +26,9 @@ There're two kinds of tokens: user token and node token. There's a specification
 
 ##### POST /v1/user/create
 
-    curl -d email=[email here] -d password=[password here] https://iot.seeed.cc/v1/user/create
+```shell
+curl -d email=[email here] -d password=[password here] https://iot.seeed.cc/v1/user/create
+```
 
 response:
 
@@ -40,7 +42,9 @@ Note: All the illustrated responses are the succeeded one, the error response is
 
 ##### POST /v1/user/changepassword
 
-    curl -d password=[new password here] https://iot.seeed.cc/v1/user/changepassword?access_token=9L0_ofzPHnan91UQbtcCS4KzCI8BGQk6-OgMOtmnI3Q
+```html
+curl -d password=[new password here] https://iot.seeed.cc/v1/user/changepassword?access_token=9L0_ofzPHnan91UQbtcCS4KzCI8BGQk6-OgMOtmnI3Q
+```
 
 response:
 
