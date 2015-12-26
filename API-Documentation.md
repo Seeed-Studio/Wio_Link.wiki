@@ -2,17 +2,23 @@
 
 ##### About tokens
 
-There're two kinds of tokens: user token and node token.
-
-The /node/* API calls need node token specified.
+There're two kinds of tokens: user token and node token. There's a specification under each category of APIs. Please access the API endpoint with the right token, or you will get a 403 HTTP status code and a error message.
 
 ##### Authorization method
   * with query string: xxxx/xxxx?access_token=[your token here]
   * with "Authorization" header: Authorization: token [your token here]
 
-##### Post body
+##### Status code and format of the response
 
-Arguments in post body must be specified in application/x-www-form-urlencoded format: arg1=xxx&arg2=xxx, application/json and multipart/form-data are not accepted.
+- 200 OK - API call successfully executed.
+    - get request succeed:    {“key”: value, “key2”: value2} or [item1, item2, item3]
+    - post request succeed:    {“result”:”ok”}
+- 400 Bad Request - Wrong Grove/method searching path provided, or wrong parameter for method provided
+- 403 Forbidden - Your access token is not authorized.
+- 404 Not Found - The device you requested is not currently online, or the resource/endpoint you requested does not exist.
+- 408 Timed Out - The server can not communicate with device in a specified time out period.
+- 500 Server errors - It's usually caused by the unexpected errors of our side.
+    - {“error”: “error message here”}
 
 ### User management APIs
 
