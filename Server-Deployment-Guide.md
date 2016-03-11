@@ -37,14 +37,13 @@ Save and restart the apache server: sudo service apache2 restart
 
 ## 1.2 Pull down the image
 
-    docker pull killingjacky/pion-one-server
+    docker pull killingjacky/wio_link
     docker images
 
-Note: please dont be weird about the name of the Docker image. Pion One is the former name of Wio Link.
 
 ## 1.3 Start the container
 
-    docker run -itd  --name p1 --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node killingjacky/pion-one-server
+    docker run -itd  --name p1 --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node killingjacky/wio_link
     docker ps -l
 
 This will start a container from killingjacky/pion-one-server image, and run in daemon mode. The container will start automatically when the system boots up.
