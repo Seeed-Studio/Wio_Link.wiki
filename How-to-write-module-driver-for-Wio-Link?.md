@@ -74,7 +74,7 @@ The only difference between writing a Wio Link compatible driver and writing an 
 
 ## Example
 
-https://github.com/Seeed-Studio/Wio_Link/tree/master/grove_drivers/grove_example  
+[Example Code of Grove Driver](https://github.com/Seeed-Studio/Grove_Drivers_for_Wio/tree/master/grove_example)  
 
   
 ## How to self test?
@@ -101,5 +101,4 @@ You do not need to rerun the scanning if you haven't changed the header file of 
 #### With Mobile App
 
   After step1 is done, the grove will be listed in the mobile app. Then you can drag this developing module onto some grove interface, then tap "Update Firmware" to test building. Please keep one thing in mind that every time you changed the driver's source code, you need to rerun the scanning process introduced in Step 1 to rebuild the static library which includes the compiled objects of all the grove drivers' code. To avoid this boring rescanning stuff, you can also modify the ALWAYS_BUILD_FROM_SRC variable in build_firmware.py  to force the build always done on source code.
-
 
