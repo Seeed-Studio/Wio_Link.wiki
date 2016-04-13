@@ -39,9 +39,8 @@ Assuming that user has finished the configure operation and Wio Link can join Wi
 
 ### 4. Debug Console
 
-The GPIO2 is the TX of UART1 (UART1 only has TX). UART1 is used as the default console of ESP8266 SDK. So the bootloader's debugging messages will be printed at UART1 when booting up. If you want to view the debugging messages, connect the GPIO2 to a UART RX port, then configure the baud rate of your terminal software to 74880.
+The GPIO2 is the TX of UART1 (UART1 only has TX). UART1 is used as the default console of ESP8266 SDK. So the bootloader's debugging messages will be printed at UART1 when booting up. 
 
-The printed debugging messages will be something like this:
 
 ```c
 load 0x40100000, len 1396, room 16 
@@ -63,8 +62,20 @@ jump to run user1 @ 1000
 
 Rüþ
 ```
+When the bootloader finished the booting and the firmware took the control, GPIO2 is used to drive the blue led by default (too less GPIOs ESP8266 gives us). But don't worry we still have way to enable the debugging console. The firmware will print some low level information through UART1 (debugging console) and can be helpful if you're facing some difficulty in configuring or developing. 
 
-After the firmware is booted up, it will use GPIO2 to drive the status led. There's a method to enable debug message printing: change ENABLE_DEBUG_ON_UART1 (in user_config.h) to 1, but this will subsequently disable the network status led.
+If you have deployed a private server, to enable the debugging console, please follow the steps:
+
+1) Find a usb to serial convertor, connect GPIO2 (indicated by screen silk "2") to the RX pin of the convertor, and also the Ground line.
+
+2) Change ENABLE_DEBUG_ON_UART1 to 1 in user_config.h
+
+3) OTA the Wio Link at least once to update the firmware to the new one having debugging enabled.
+
+4) Change the baud rate of your terminal software to 74880.
+
+
+If you haven't deployed a private server, please re-flash the Wio Link with [the firmware having debugging enabled](http://www.seeedstudio.com/wiki/images/9/92/Firmware_of_wiolink.zip), but one thing should be noticed that the debugging printing will be disabled after you OTAed the Wio Link once again because the firmware at SEEED's server disabled debugging by default.
 
 ### 5. Repair Bricked Wio Link
 
