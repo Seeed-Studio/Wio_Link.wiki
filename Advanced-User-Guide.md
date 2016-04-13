@@ -68,6 +68,8 @@ If you have deployed a private server, to enable the debugging console, please f
 
 1) Find a usb to serial convertor, connect GPIO2 (indicated by screen silk "2") to the RX pin of the convertor, and also the Ground line.
 
+![image](https://cloud.githubusercontent.com/assets/5130185/14487690/b29b661c-0196-11e6-9042-8d87680cf20b.png)
+
 2) Change ENABLE_DEBUG_ON_UART1 to 1 in user_config.h
 
 3) OTA the Wio Link at least once to update the firmware to the new one having debugging enabled.
