@@ -106,6 +106,11 @@ After this, you may add this node as a new one to your account with the mobile A
 
 Please refer to https://github.com/esp8266/Arduino
 
+One thing must be noticed that the power supply of Grove sockets is controlled by a MOSFET switch which is gated by GPIO 15. So you must pull up GPIO 15 in your Arduino sketch to power on the Grove system:
+
+    pinMode(15, OUTPUT);
+    digitalWrite(15, 1);
+
 #### 6.2 Use Wio Link's SDK and Program in Arduino-Style
 
 The whole project's source code provides a good framework to native program instead of programing directly based on SDK. The benefits are:
