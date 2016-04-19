@@ -106,6 +106,10 @@ After this, you may add this node as a new one to your account with the mobile A
 
 Please refer to https://github.com/esp8266/Arduino
 
+The board configuration is like this:
+
+![](http://www.seeedstudio.com/wiki/images/5/50/QQ20160419-0.png)
+
 One thing must be noticed that the power supply of Grove sockets is controlled by a MOSFET switch which is gated by GPIO 15. So you must pull up GPIO 15 in your Arduino sketch to power on the Grove system:
 
     pinMode(15, OUTPUT);
