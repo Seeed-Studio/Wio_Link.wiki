@@ -16,7 +16,7 @@ Enable proxy module of apache:
     sudo a2enmod proxy_http
     sudo a2enmod proxy_wstunnel
 
-Add the following line to /etc/apache2/sites-available/default-ssl.conf:
+Add the following lines to /etc/apache2/sites-available/default-ssl.conf:
 
                 BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
 
@@ -32,8 +32,18 @@ Add the following line to /etc/apache2/sites-available/default-ssl.conf:
 
                 ProxyPass /v1 http://127.0.0.1:8080/v1
                 ProxyPassReverse /v1 http://127.0.0.1:8080/v1
+                
+Add the following lines to /etc/apache2/sites-available/000-default.conf:
 
-Save and restart the apache server: sudo service apache2 restart
+		        ProxyRequests Off
+		        ProxyPreserveHost On
+		
+		        ProxyPass /v1/node/resources http://127.0.0.1:8080/v1/node/resources
+		        ProxyPassReverse /v1/node/resources http://127.0.0.1:8080/v1/node/resources
+
+Save and restart the apache server: 
+
+    sudo service apache2 restart
 
 ## 1.2 Pull down the image
 
