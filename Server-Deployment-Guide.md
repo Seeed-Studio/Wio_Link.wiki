@@ -66,7 +66,10 @@ Then edit the file /root/esp8266_iot_node/config.py with your domain / IP.
 
     vim /root/esp8266_iot_node/config.py
 
-The server will automatically restart when it detected the file was modified.
+Restart the server:
+    
+    supervisorctl stop esp8266
+    supervisorctl start esp8266
 
 Then ctrl+p ctrl+q to quit the console. **Please note that do not use exit to logout the shell, that will cause the container stopped.**
 
@@ -98,7 +101,7 @@ Mounts": [
 ...
 ```
 
-You will notice in the above ‘Source’ is specifying the location on the host and ‘Destination’ is specifying the volume location inside the container. RW shows if the volume is read/write.
+You will notice in the above ‘Source’ is specifying the location on the host and ‘Destination’ is specifying the volume location inside the container. RW shows if the volume is readable/writable.
 
 Then you can backup configurations and database.db if necessary.
 
@@ -218,6 +221,7 @@ step 1) The python env needs to be ready, and then install the python modules.
 
     pip install tornado
     pip install pycrypto
+    pip install tornado-cors
 
 step 2) Download file [server_lean.py](https://raw.githubusercontent.com/Seeed-Studio/Wio_Link/master/server_lean.py)
 
@@ -257,43 +261,21 @@ Offline mode:
     
 ## 3.3 How to tell the node to connect the lean server?
 
-step 1) Open the mobile app and navigate to the login screen. Log out first if you already logged in.
 
-step 2) Tap "Switch Region" to select which compilation server you want to use.
+For Android: 
 
-![image](http://www.seeedstudio.com/wiki/images/thumb/5/55/IMG_4246.PNG/337px-IMG_4246.PNG)
+Step 1) Left sweep on a **online** Wio item.
 
-step 3) Tap "Switch Region" again to select "Custom", in the server address setup screen, change the IP address of "Data Exchange Server IP Address". Tap "Done" to save.
+Step 2) Click "Setting".
 
-![image](http://www.seeedstudio.com/wiki/images/thumb/b/b1/IMG_4247.PNG/337px-IMG_4247.PNG)
+Step 3) Switch on "Exchange Server" and input the URL of your lean server, it's http://ip-address:8080 by default.
 
-step 4) Type in the email and password and tap "Sign In"
+![image](http://www.seeedstudio.com/wiki/images/4/49/QQ20160427-0.png)
 
-step 5) Add a node ([guide](https://youtu.be/P_SO_a6X-y0)). The node's status led may indicate that it failed to connect the server. It's not a problem because the lean server hasn't pulled the information of this node.
+For iOS:
 
-step 6) Start the lean server into online mode. Stop it first if already started.
+![image](http://www.seeedstudio.com/wiki/images/1/11/QQ20160427-1.png)
 
-Every time a new node is added, you need to stop and start the lean server with online mode to pull the node's information. Once the node information has been pulled, you can run the lean server with offline mode.
-
-
-step 7) Reset the node with reset button.
-
-
-## 3.4 How to Use the URLs?
-
-The URLs showed in resource page are produced in the assumptions that the data exchange server and OTA server are the same. To call the APIs from a lean server, you need to replace the domain / IP address part of the URL with the address of your lean server. 
-
-Example:
-
-    https://cn.iot.seeed.cc/v1/node/GroveButtonDigital0/pressed?access_token=625d7649cfe7d68baedddfbc45442158
-    
-change to 
-
-    http://192.168.31.2:8080/v1/node/GroveButtonDigital0/pressed?access_token=625d7649cfe7d68baedddfbc45442158
-    
-or use apache as the front-end with SSL enabled:
-
-    https://192.168.31.2/v1/node/GroveButtonDigital0/pressed?access_token=625d7649cfe7d68baedddfbc45442158
 
 
 
