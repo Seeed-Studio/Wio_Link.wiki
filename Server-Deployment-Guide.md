@@ -136,6 +136,8 @@ note: if you get error that "Python.h" not found, install the python-dev with:
 ## 2.3 Clone the repository
 
     git clone https://github.com/Seeed-Studio/Wio_Link.git
+    git submodule init
+    git submodule update
 
 Test running by:
 
@@ -207,6 +209,8 @@ Imagine such an application scenario: The network between users' and Wio Link se
 In this situation, user can deploy a lean data exchange server locally, but still use the compilation server provided by SEEED.
 
 Wio Link connects servers in two channels. One is for OTA, another is for data query and event delivery. The OTA channel is only used when Wio Link's firmware is being updated. In other time, Wio Link uses data exchange channel to communicate with upper application caller.
+
+Before we dive into detailed guide, please notice first that the local lean server will conflict with the full function server because they use the same network port. So if you already deployed a full function server, please don't install lean server at the same machine. 
  
 ## 3.1 How to deploy?
 
