@@ -1,6 +1,7 @@
 ### 1. About The Board
 
 Wio Link is designed to simplify your IoT development. It is an ESP8266 based Wi-Fi development board for you to create IoT applications with open-source, plug and play electronics, mobile APPs and RESTful APIs.
+
 ![](https://ksr-ugc.imgix.net/assets/004/976/751/7d273f1694c9c37b446ae820ea49c92a_original.jpg?v=1448431948&w=680&fit=max&auto=format&q=92&s=d0c984a9f958d807035d12c045619660)
 
 * Input Voltage：Battery holder: 3.4~4.2V; MICRO USB: 5V 
@@ -117,35 +118,69 @@ One thing must be noticed that the power supply of Grove sockets is controlled b
 
 #### 6.2 Use Wio Link's SDK and Program in Arduino-Style
 
-The whole project's source code provides a good framework to native program instead of programing directly based on SDK. The benefits are:
+The whole project's source code provides a good framework to native program instead of programing directly based on ESP8266's SDK. The benefits are:
 
 * C++ environment
 * Grove drivers ready
 * Arduino style programing(setup and loop)
 * Non-Makefile modification
 
-##### Steps
+***Brief Steps***
 
-1. Download the whole project
-2. Enter users_build/local_user_00000000000000000000
-3. Programe. Edit Main.cpp, you can also create new header files and source files in this directory. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project. Including of Grove driver's header file will not need your modification of Makefile, the include path will be handled by the default Makefile in the background.
-4. Compile. Please refer to "How to compile" in the section below.
+1. Download the whole project.
+2. Program. 
+3. Compile. 
+4. Flash.
 
-##### How to use the build-in grove drivers
+Now let's start a real practice. In this practice, we will program the Wio Link to read temperature and display the read temperature on an OLED screen, also expose Web of Things APIs for the Grove - Temperature & Humidity sensor to internet.
 
-There are two ways to get grove driver compiled into the firmware.
+###### 6.2.1 Download the whole project
 
-No.1 is to edit connection_config.json. See "How to edit connection_config.json" below. 
+If you have git installed, clone the project with the following commands
 
-This is also how the drag-n-drop configuration works. After being added into connection_config.json, the grove will be virtualized into web of things with many APIs exposed.
+    git clone https://github.com/Seeed-Studio/Wio_Link.git
+    git submodule init
+    git submodule update
+    
+If you have no git installed, please do as following.
 
-No.2 is to use the grove drive as native code.
+* Download the archive of this project at this link https://github.com/Seeed-Studio/Wio_Link/archive/master.zip
+* Download the archive of grove driver project at https://github.com/Seeed-Studio/Grove_Drivers_for_Wio/archive/master.zip
+* You will get two zip file - Wio_Link-master.zip and Grove_Drivers_for_Wio-master.zip, unzip both, you will get two folders - Wio_Link-master and Grove_Drivers_for_Wio-master
+* Copy all files and subfolders in Grove_Drivers_for_Wio-master to Wio_Link-master/grove_drivers
 
-In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000. In this way, the grove will not be acting as web of things. The grove drivers are only function resources which can be called by your code.
+Now enter the working directory `users_build/local_user_00000000000000000000`.
 
-##### How to edit connection_config.json
+Install the dependencies.
 
-An example of connection_config.json file:
+    pip install PyYaml
+
+Use the script to scan all the Grove drivers into a database which will be perceived by the Wio firmware framework.
+
+    chmod a+x ../../scan_drivers.py
+    ../../scan_drivers.py -k
+
+The option -k tells scan_drivers.py to skip compiling all the grove drivers into one static library.
+
+Now a file named "drivers.json" will appear in the root directory `../../`.
+
+###### 6.2.2 Program
+
+In the working directory, there should be at least one file named Main.cpp. Main.cpp is like the Arduino sketch file. It always consists of two basic functions - setup() and loop(). You can edit Main.cpp to implement these two functions. Also you can create new header files and source files in this directory. The newly created files which suffixed with .h or .cpp extension will automatically be scanned by Makefile. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project. 
+
+In this practice we will use the delivered grove drivers in two ways.
+
+> No.1 is to edit connection\_config.json. 
+> 
+> This is also how the drag-n-drop configuration works. After being added into connection_config.json, the grove will be virtualized into web of things with many APIs exposed. The Wio Link firmware framework will accept network RPC and call specified functions in grove driver, then print the result of called function to network caller in json format.
+
+> No.2 is to use the grove drive as native code.
+> 
+> In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000. In this way, the grove will not be acting as web of things. The grove drivers are only function resources which can be called by your code.
+
+###### 6.2.2.1 Edit connection_config.json
+
+First, let's see an example of connection\_config.json file:
 
 ```json
 {
@@ -157,29 +192,127 @@ An example of connection_config.json file:
 }
 ```
 
-The value for "board_name" and  "port" comes from this API call: https://github.com/Seeed-Studio/Wio_Link/wiki/API-Documentation#get-v1boardslist
+The connection\_config.json file describes the connection schematic of Wio Link/Node. It consists of two field - board_name and connections.
 
-Valid value for "board_name" is currently only "Wio Link v1.0". Valid value for "port" can be one of D0,D1,D2,A0,I2C0,UART0. The "connections" field is a list with each item a dictionary structure describes what module is connected to which port. 
+"board_name" is string value which can be one of "Wio Link v1.0" or "Wio Node v1.0" currently. For this practice we use Wio Link.
 
-The value for "sku" can be get by viewing the header file of each grove driver. Usually the sku comes from the SKU number of the product in http://www.seeedstudio.com/depot/, but for 3rd party modules, the sku can be a UUID value or any string which is exclusive.
+"connections" field is a list structure with each item a dictionary structure describes which module is connected to which port. "sku" indicates which module, "port" indicates which port. The value for "sku" can be get by viewing the header file of each grove driver. 
+
+For this practice, we use Grove - Temperature & Humidity sensor, so open `../../grove_drivers/grove_temp_hum/grove_temp_hum.h`, find the line `//SKU               101020019-ffff`, we get the value for "sku" - `101020019-ffff`. And we're going to plug Grove - Temperature & Humidity to "Digital1" socket of Wio Link, the "port" value for "Digital1" socket is "D1".
+
+Now the content of connection\_config.json file is:
+
+```json
+{
+"board_name": "Wio Link v1.0", 
+"connections": [
+    {"sku": "101020019-ffff", "port": "D1"}
+]
+}
+```
 
 
-##### How to compile
+FYI, the value for "board_name" and  "port" be found in `../../boards.json`.
 
-There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. It also reads in connection_config.json to determine which grove driver should be compiled and generates required files for compilation based on drivers.json. drivers.json is a database of all the grove drivers and can be regenerated by script scan_drivers.py.  
+###### 6.2.2.2 Edit Main.cpp
 
-To use the scripts, install the dependencies first.
+As we already configured Grove - Temperature & Humidity in `connection_config.json` file, the driver for Grove - Temperature & Humidity will then be included during the compiling process. The Wio firmware framework will take charge of the instantiation for the Class of this driver. We can reference to the instance with a variable. To get the name of this variable, we need to to pre-build the project, in which process the script will read in `connection_config.json` and translate it into C++ soruce code.
 
-    pip install PyYaml
+    chmod a+x ../../pre_build.py
+    ../../pre_build.py
+    ls
+    >> Main.h Main.cpp connection_config.json connection_config.yaml rpc_server_registration.cpp  grove_temp_hum_gen.cpp grove_temp_hum_gen.h
+    
+The content of Main.h is
 
-To generate drivers.json, execute from users_build/local_user_00000000000000000000 :
+```c
+#ifndef __MAIN_H__
+#define __MAIN_H__
+#include "suli2.h"
+#include "grove_temp_hum_gen.h"
 
-    cd users_build/local_user_00000000000000000000
-    ../../scan_drivers.py
+extern GroveTempHum *GroveTempHumD1_ins;
+#endif
+```
 
-scan_drivers.py will also pre-compile all the grove drivers into a static library file, to skip the pre-compiling part and speed up this operation, you can execute like this:
+The variable for the instance of Grove - Temperature & Humidity's driver Class is `GroveTempHumD1_ins`, it's a pointer type. Back to the content of `../../grove_drivers/grove_temp_hum/grove_temp_hum.h`, the public functions can be called now.
 
-    ../../scan_drivers.py -k
+    ...
+    float celsius_degree;
+    GroveTempHumD1_ins->read_temperature(&celsius_degree);
+    ...
+    
+Now let's add in the OLED screen's driver. 
+
+    cp ../../grove_drivers/grove_oled_12864/* .
+    
+Plug Grove - OLED Display 0.96'' to the I2C socket of Wio Link. From the content of `../../boards.json`, find I2C interface of Wio Link v1.0 board:
+
+    "I2C0": { "type": "I2C", "pinsda": 4, "pinscl": 5 }
+    
+Continue to edit Main.cpp
+
+    ...
+    #include "grove_oled_12864.h"
+    ...
+    int pinsda = 4;
+    int pinscl = 5;
+    GroveOLED12864 *oled = new GroveOLED12864(pinsda, pinscl);
+    oled->write_clear();
+    oled->write_string(0,0,"Temp: ");
+    ...
+    oled->write_float(0, 6, celsius_degree, 2);
+    
+The final Main.cpp:
+
+```c++
+#include "wio.h"
+#include "suli2.h"
+#include "Main.h"
+#include "grove_oled_12864.h"
+
+int pinsda = 4;
+int pinscl = 5;
+GroveOLED12864 *oled;
+
+float celsius_degree = 0.0f;
+
+uint32_t last_time;
+
+
+void setup()
+{
+    oled = new GroveOLED12864(pinsda, pinscl);
+    oled->write_clear();
+    oled->write_string(0,0,"Temp: ");
+    last_time = millis();
+    Serial1.println("setup done");
+}
+
+void loop()
+{
+    uint32_t t = millis();
+    if (t - last_time > 2000)
+    {
+        last_time = t;
+        GroveTempHumD1_ins->read_temperature(&celsius_degree);
+        oled->write_float(0, 6, celsius_degree, 2);
+        Serial1.print("celsius_degree: ");
+        Serial1.println(celsius_degree);
+    }
+}
+```
+
+> Programming Notes
+> 
+> 1. Never delay the loop over 20ms, that will cause the watchdog timeout
+> 2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2. You need to change the macro in `user_config.h`: `#define ENABLE_DEBUG_ON_UART1  1`. This will enable console output but also will disable the BLUE status led.
+
+###### 6.2.2.3 Compile
+
+First, we need to install the toolchain for ESP8266. Please refer to this chapter: https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide#21-esp8266-cross-compile-toolchain
+
+There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. It also reads in connection_config.json to determine which grove driver should be compiled and generates required files for compilation based on drivers.json. 
 
 By default, build_firmware.py will compile both user1.bin and user2.bin. In some developing cases, you just want to compile user1.bin or user2.bin, you can do this by:
 
@@ -201,13 +334,20 @@ NODE_SN: 00000000000000000000
 
 NODE_NAME: esp8266_node
 
-Just as mentioned above, scan_drivers.py will pre-build all the common source codes into static library except for the exclusive codes in node's build directory. This will speed up the compilation process significantly. But in the driver dev stage, you may not want to do the 2 steps testing build (scan_drivers.py -> build_firmware.py) again and again. You may want every compilation performed from source code. You get this by modifying config.py:
+Now let's compile the project:
 
-    ALWAYS_BUILD_FROM_SRC = True   
+    chmod a+x ../../build_firmware.py
+    ../../build_firmware.py
+    
+If no fail, user1.bin and user2.bin will be generated.
 
-After the driver is developed and fully tested, change ALWAYS_BUILD_FROM_SRC back to False to enable the acceleration for firmware build. 
+###### 6.2.2.4 Flash the firmware
 
-##### Programming Notes
+Based on the above section "5. Repair Bricked Wio Link", choose the path of user1.bin and user2.bin as the ones in your working directory and only check item user1.bin and item user2.bin.
 
-1. Never delay the loop over 20ms, that will cause the watchdog timeout
-2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2. You need to change the macro in user_config.h: #define ENABLE_DEBUG_ON_UART1  1. This will enable console output but also will disable the BLUE status led.
+Another method to flash the firmware for Linux/Mac users is to use the esptool-ck: https://github.com/igrr/esptool-ck
+
+    esptool -cp /dev/tty.SLAB_USBtoUART -cd nodemcu -cb 921600 -ca 0x1000 -cf user1.bin -ca 0x101000 -cf user2.bin
+    
+With esptool-ck, the reset of Wio Link board will be handled in background.
+
