@@ -61,7 +61,7 @@ The only difference between writing a Wio Link compatible driver and writing an 
   * The format of comment should be as following:
     - comment starts with "/\*\*" and end up with "\*/"
     - general description can be multiple lines
-    - `@param` description should finished in one line
+    - `@param` description should finish in one line
 
     
 >     /**
@@ -74,6 +74,20 @@ The only difference between writing a Wio Link compatible driver and writing an 
 >      * @return bool 
 >      */
     
+## Event Posting
+
+After declared an event in header file, you can post the event with the following Macros:
+
+* POST_EVENT(event_name, event_data_pointer);
+* POST_EVENT_IN_INSTANCE(grove_driver_class_instance, event_name, event_data_pointer);
+
+`event_name` is the name of the event which is declared with `DEFINE_EVENT` in the header file.
+
+`event_data_pointer` should be a pointer type that points to the event data. e.g. `int32_t pos;  ...  POST_EVENT(encoder_position, &pos);`
+
+POST_EVENT_IN_INSTANCE is usually used in a interrupt handler or timer handler. e.g. https://github.com/Seeed-Studio/Grove_Drivers_for_Wio/blob/dev/grove_button/grove_button.cpp#L60
+
+
 
 ## Example
 
