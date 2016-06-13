@@ -2,7 +2,7 @@
 
 A compatible module driver can be scanned by the server and be integrated into the online compilation service. The driver contributed by seeedstudio is written on top of [suli](https://github.com/Seeed-Studio/Suli) - which is the HAL for various hardwares, here it's for esp8266 wifi soc. The bottom level of HAL is based on the [esp8266 Arduino project](https://github.com/esp8266/Arduino), thank you [igrr](https://github.com/igrr) and the contributors for that project.
 
-Suli is currently in beta version and for internal usage, thus lack of documentations. It's easy to understand but if you feel not, you can definitely use the official SDK provided by espresso and the ESP8266 Arduino APIs. The version of espresso SDK used by Wio Link is 1.4.1.
+Suli is currently in beta version and for internal usage, thus lack of documentations. It's easy to understand but if you feel not, you can definitely use the official SDK provided by espressif and the ESP8266 Arduino APIs. The version of espressif SDK used by Wio Link is 1.4.1.
 
 The only difference between writing a Wio Link compatible driver and writing an Arduino compatible driver is that, you need to follow some rules to write the header file. It is for the scanning script to process it correctly. If you want to know more about the scanning process, please have a look at the "scan_drivers.py" source file.
 
@@ -25,8 +25,10 @@ The only difference between writing a Wio Link compatible driver and writing an 
 * Rules for .h file (see grove_example/grove_example.h for an example)
   * Must include a comment line that starts with "//GROVE_NAME" to specify the module name (even not a grove module), e.g. "//GROVE_NAME    the-module-name"
   * Must include a comment line that starts with "//IF_TYPE" to specify the interface type, the value can be one of {GPIO, PWM, ANALOG, I2C, UART}, e.g. "//IF_TYPE    GPIO"
-  * Must include a comment line that starts with "//SKU" to specify a unique id of this module. For grove modules, this should be the sou number, while for other modules this can be a UUID string.
-  * Must include a comment line that start with "//IMAGE_URL" to specify the URL of an image for this module.
+  * Must include a comment line that starts with "//SKU" to specify a unique id of this module. For grove modules, this should be the SKU number, while for other modules this can be a UUID string.
+  * Must include a comment line that starts with "//IMAGE_URL" to specify the URL of an image for this module.
+  * Must include a comment line that starts with "//DESCRIPTION" to specify the brief description for this module, the description should be in one line.
+  * Must include a comment line that starts with "//WIKI_URL" to specify the URL of the wiki page for this module.
   * Must declare a class for this module
   * The only parameter(s) of the construct function should be hardware related, e.g. PIN number
   * The parameters' name of the construct function should follow the rule, refer to the next section "Parameters name of constructor"
@@ -34,14 +36,15 @@ The only difference between writing a Wio Link compatible driver and writing an 
   * All exposed input/config functions must be public and starts with "write_"
   * All exposed input/output functions must return bool type
   * Private or internal functions MUST NOT start with "read\_" or "write\_"
-  * All outputs of read_ functions must be returned with pointer data type, no limit to numbers.
-  * read_ functions can be called with parameters too, the discrimination of input and output parameters is whether or not it's a pointer data type. Pointer type is for output parameters.
+  * All outputs of read_ functions must be returned with pointer data type.
+  * read_ functions can be called with parameters too, the discrimination of input and output parameters is whether or not it's a pointer data type. Pointer type is fanout parameter.
   * The number of parameters for write/config functions MUST NOT exceed 4
   * The number of input parameters for read_ functions MUST NOT exceed 4
   * The data type of the parameters of expose functions should be one of {int, float, int8_t, uint8_t, int16_t, uint16_t, int32_t, uint32_t} and their pointer type. The pointer type is for outputting while the non-pointer type is for inputing (e.g. parameters for write_ functions and input parameters for read_ functions)
-  * write_ functions support "char *" input parameters, but the limit is, only one "char *" parameter and MUST BE THE LAST PARAMETER and max length is 256
-  * The format of event binding functions must be "EVENT_T * attach_event_reporter_for_\[event_name\](CALLBACK_T)", so that the functions can be scanned by the script
-  * If an exposed function returned false, the error message can be collected. The error collection is done by the framework calling "char \*get_last_error()" to get the string pointer. To describe the error message, you can declare a class member "char \*error_desc" and assign a string to error_desc. And simply implement get_last_error like this: char \*get_last_error() { return error_desc; };
+  * write_ functions support "char *" input parameters, but the limit is, only one "char *" parameter and MUST BE THE LAST PARAMETER and max length of the string is 256
+  * The format of event declaration should be `DEFINE_EVENT(event_name, event_data_type);`, e.g `DEFINE_EVENT(gesture, SULI_EDT_UINT8);`, event\_data\_type can be one of `SULI_EDT_BOOL, SULI_EDT_UINT8, SULI_EDT_INT8, SULI_EDT_UINT16, SULI_EDT_INT16, SULI_EDT_INT,
+    SULI_EDT_UINT32, SULI_EDT_INT32, SULI_EDT_FLOAT, SULI_EDT_STRING`
+  * If an exposed function returned false, the error message can be collected. The error collection is done by the framework calling "char \*get_last_error()" to get the string pointer. To describe the error message, you can declare a class member "char \*error_desc" and assign a string to error\_desc. And simply implement get\_last\_error like this: `char *get_last_error() { return error_desc; }`;
 
   
   
@@ -58,7 +61,7 @@ The only difference between writing a Wio Link compatible driver and writing an 
   * The format of comment should be as following:
     - comment starts with "/\*\*" and end up with "\*/"
     - general description can be multiple lines
-    - @para description should finished in one line
+    - `@param` description should finished in one line
 
     
 >     /**
