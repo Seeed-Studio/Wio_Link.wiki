@@ -216,7 +216,7 @@ FYI, the value for "board_name" and  "port" be found in `../../boards.json`.
 
 ###### 6.2.2.2 Edit Main.cpp
 
-As we already configured Grove - Temperature & Humidity in `connection_config.json` file, the driver for Grove - Temperature & Humidity will then be included during the compiling process. The Wio firmware framework will take charge of the instantiation for the Class of this driver. We can reference to the instance with a variable. To get the name of this variable, we need to to pre-build the project, in which process the script will read in `connection_config.json` and translate it into C++ soruce code.
+As we already configured Grove - Temperature & Humidity in `connection_config.json` file, the driver for Grove - Temperature & Humidity will then be included during the compiling process. The Wio firmware framework will take charge of the instantiation for the Class of this driver. We can reference to the instance with a variable. To get the name of this variable, we need to to pre-build the project, in which process the script will read in `connection_config.json` and translate it into C++ source code.
 
     chmod a+x ../../pre_build.py
     ../../pre_build.py
