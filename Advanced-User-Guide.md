@@ -139,10 +139,11 @@ Now let's start a real practice. In this practice, we will program the Wio Link 
 If you have git installed, clone the project with the following commands
 
     git clone https://github.com/Seeed-Studio/Wio_Link.git
+    cd Wio_Link
     git submodule init
     git submodule update
     
-If you have no git installed, please do as following.
+If you have no git installed, please do the following.
 
 * Download the archive of this project at this link https://github.com/Seeed-Studio/Wio_Link/archive/master.zip
 * Download the archive of grove driver project at https://github.com/Seeed-Studio/Grove_Drivers_for_Wio/archive/master.zip
