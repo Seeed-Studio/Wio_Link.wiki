@@ -29,6 +29,8 @@ The only difference between writing a Wio Link compatible driver and writing an 
   * Must include a comment line that starts with "//IMAGE_URL" to specify the URL of an image for this module.
   * Must include a comment line that starts with "//DESCRIPTION" to specify the brief description for this module, the description should be in one line.
   * Must include a comment line that starts with "//WIKI_URL" to specify the URL of the wiki page for this module.
+  * Must include a comment line that starts with "//ADDED_AT" to specify the date at which the driver is uploaded.
+  * Must include a comment line that starts with "//AUTHOR" to specify the name or/and email of the contributor(s) of this driver.
   * Must declare a class for this module
   * The only parameter(s) of the construct function should be hardware related, e.g. PIN number
   * The parameters' name of the construct function should follow the rule, refer to the next section "Parameters name of constructor"
@@ -46,6 +48,20 @@ The only difference between writing a Wio Link compatible driver and writing an 
     SULI_EDT_UINT32, SULI_EDT_INT32, SULI_EDT_FLOAT, SULI_EDT_STRING`
   * If an exposed function returned false, the error message can be collected. The error collection is done by the framework calling "char \*get_last_error()" to get the string pointer. To describe the error message, you can declare a class member "char \*error_desc" and assign a string to error\_desc. And simply implement get\_last\_error like this: `char *get_last_error() { return error_desc; }`;
 
+* Driver description lines
+
+```c
+//GROVE_NAME        "Grove_Example"
+//SKU               71714fec-8911-11e5-af63-feff819cdc9f
+//IF_TYPE           GPIO
+//IMAGE_URL         http://www.seeedstudio.com/depot/includes/templates/bootstrap/images/ico/grove.png
+//DESCRIPTION       "The Grove Example is test driver for develop, not public."
+//WIKI_URL          https://github.com/Seeed-Studio/Grove_Drivers_for_Wio/wiki/Grove_Example
+//ADDED_AT          "2015-09-01"
+//AUTHOR            "SEEED"
+```
+
+They're all sting values. Any of them which will probably contain space characters should be surrounded with  double quotation mark.
   
   
 * Parameters name of constructor
@@ -63,16 +79,17 @@ The only difference between writing a Wio Link compatible driver and writing an 
     - general description can be multiple lines
     - `@param` description should finish in one line
 
-    
->     /**
->      * general description here
->      * multiline description is allowed
->      * 
->      * @param total_led_cnt - the total count of this strip, max: 60
->      * @param rgb_hex_string - a rgb value in hex format, e.g. AA55CC (without # or 0x)
->      * 
->      * @return bool 
->      */
+```c  
+/**
+* general description here
+* multiline description is allowed
+* 
+* @param total_led_cnt - the total count of this strip, max: 60
+* @param rgb_hex_string - a rgb value in hex format, e.g. AA55CC (without # or 0x)
+* 
+* @return bool 
+*/
+```
     
 ## Event Posting
 
