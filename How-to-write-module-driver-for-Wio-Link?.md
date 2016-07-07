@@ -1,6 +1,6 @@
 ## The Scene
 
-A compatible module driver can be scanned by the server and be integrated into the online compilation service. The driver contributed by seeedstudio is written on top of [suli](https://github.com/Seeed-Studio/Suli) - which is the HAL for various hardwares, here it's for esp8266 wifi soc. The bottom level of HAL is based on the [esp8266 Arduino project](https://github.com/esp8266/Arduino), thank you [igrr](https://github.com/igrr) and the contributors for that project.
+A compatible module driver can be scanned by the server and be integrated into the online compilation service. The driver contributed by seeedstudio is written on top of [suli](https://github.com/Seeed-Studio/Suli) - which is the HAL for various hardwares, here it's for esp8266 WiFi soc. The bottom level of HAL is based on the [esp8266 Arduino project](https://github.com/esp8266/Arduino), thank you [igrr](https://github.com/igrr) and the contributors for that project.
 
 Suli is currently in beta version and for internal usage, thus lack of documentations. It's easy to understand but if you feel not, you can definitely use the official SDK provided by espressif and the ESP8266 Arduino APIs. The version of espressif SDK used by Wio Link is 1.4.1.
 
@@ -135,4 +135,14 @@ You do not need to rerun the scanning if you haven't changed the header file of 
 #### With Mobile App
 
   After step1 is done, the grove will be listed in the mobile app. Then you can drag this developing module onto some grove interface, then tap "Update Firmware" to test building. Please keep one thing in mind that every time you changed the driver's source code, you need to rerun the scanning process introduced in Step 1 to rebuild the static library which includes the compiled objects of all the grove drivers' code. To avoid this boring rescanning stuff, you can also modify the ALWAYS_BUILD_FROM_SRC variable in build_firmware.py  to force the build always done on source code.
+  
+  
+## Where to Contribute?
+
+Please pull request to this repo. https://github.com/Seeed-Studio/Grove_Drivers_for_Wio
+
+
+
+
+
 
