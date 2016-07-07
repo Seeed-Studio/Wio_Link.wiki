@@ -57,11 +57,11 @@ The only difference between writing a Wio Link compatible driver and writing an 
 //IMAGE_URL         http://www.seeedstudio.com/depot/includes/templates/bootstrap/images/ico/grove.png
 //DESCRIPTION       "The Grove Example is test driver for develop, not public."
 //WIKI_URL          https://github.com/Seeed-Studio/Grove_Drivers_for_Wio/wiki/Grove_Example
-//ADDED_AT          "2015-09-01"
-//AUTHOR            "SEEED"
+//ADDED_AT          "2016-07-07"
+//AUTHOR            "Your name or email here"
 ```
 
-They're all sting values. Any of them which will probably contain space characters should be surrounded with  double quotation mark.
+They're all sting values. Any of them which will probably contain space characters should be surrounded with  double quotation mark. If you would like your copyright to be public (at the driver detail page of the App), you can modify the `//AUTHOR` comment line with your name or email.
   
   
 * Parameters name of constructor
@@ -73,9 +73,9 @@ They're all sting values. Any of them which will probably contain space characte
   
 * Comment for read\_/write\_ function
   * The function comment can be scanned into documentation which will be displayed in an API reference page
-  * The function comment include two section, 1st is general description for this function, 2nd part is the description for parameters
+  * The function comment includes two sections, 1st is general description for this function, 2nd part is the description for parameters
   * The format of comment should be as following:
-    - comment starts with "/\*\*" and end up with "\*/"
+    - comment starts with "/\*\*" and ends up with "\*/"
     - general description can be multiple lines
     - `@param` description should finish in one line
 
@@ -93,7 +93,7 @@ They're all sting values. Any of them which will probably contain space characte
     
 ## Event Posting
 
-After declared an event in header file, you can post the event with the following Macros:
+After declared an event with `DEFINE_EVENT` Macro described above, you can post the event with the following Macros:
 
 * POST_EVENT(event_name, event_data_pointer);
 * POST_EVENT_IN_INSTANCE(grove_driver_class_instance, event_name, event_data_pointer);
