@@ -138,7 +138,8 @@ note: if you get error that "Python.h" not found, install the python-dev with:
 
 ## 2.3 Clone the repository
 
-    git clone https://github.com/Seeed-Studio/Wio_Link.git
+    git clone -b master https://github.com/Seeed-Studio/Wio_Link.git
+    cd Wio_Link
     git submodule init
     git submodule update
 
