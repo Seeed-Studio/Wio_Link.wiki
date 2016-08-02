@@ -4,12 +4,12 @@ Wio Link is designed to simplify your IoT development. It is an ESP8266 based Wi
 
 ![](https://ksr-ugc.imgix.net/assets/004/976/751/7d273f1694c9c37b446ae820ea49c92a_original.jpg?v=1448431948&w=680&fit=max&auto=format&q=92&s=d0c984a9f958d807035d12c045619660)
 
-* Input Voltage：Battery holder: 3.4~4.2V; MICRO USB: 5V 
-* Output DC Current: VCC: 1000mA MAX 
-* Operating Voltage : 3.3V 
-* Charge Current: 500mA MAX 
+* Input Voltage：Battery holder: 3.4~4.2V; MICRO USB: 5V
+* Output DC Current: VCC: 1000mA MAX
+* Operating Voltage : 3.3V
+* Charge Current: 500mA MAX
 * Flash Memory: 4MByte  
-* Size:  55mm*48mm 
+* Size:  55mm*48mm
 * Weight: 26g
 * CE/FCC/IC Certified
 
@@ -23,7 +23,7 @@ The BLUE led is the network status indicating led. It has the following blink pa
 * blink once quickly then off 1s - connecting to the server
 * on 1s then off 1s - The node is online
 * on constantly - the node is dead for not getting IP or not connecting to server.
-* blink quickly (on 100ms then off 100ms) - OTA 
+* blink quickly (on 100ms then off 100ms) - OTA
 
 Note: The BLUE led is attached to GPIO2 which is also the TX pin of UART1. When downloading firmware, the UART1 dumps the data transmitting on UART0 by instinct. So the BLUE led will blink while downloading firmware. After startup the GPIO2 will be configured as a GPIO not TX of UART1.
 
@@ -40,17 +40,17 @@ Assuming that user has finished the configure operation and Wio Link can join Wi
 
 ### 4. Debug Console
 
-The GPIO2 is the TX of UART1 (UART1 only has TX). UART1 is used as the default console of ESP8266 SDK. So the bootloader's debugging messages will be printed at UART1 when booting up. 
+The GPIO2 is the TX of UART1 (UART1 only has TX). UART1 is used as the default console of ESP8266 SDK. So the bootloader's debugging messages will be printed at UART1 when booting up.
 
 
 ```c
-load 0x40100000, len 1396, room 16 
+load 0x40100000, len 1396, room 16
 tail 4
 chksum 0x89
-load 0x3ffe8000, len 776, room 4 
+load 0x3ffe8000, len 776, room 4
 tail 4
 chksum 0xe8
-load 0x3ffe8308, len 540, room 4 
+load 0x3ffe8308, len 540, room 4
 tail 8
 chksum 0xc0
 csum 0xc0
@@ -63,7 +63,7 @@ jump to run user1 @ 1000
 
 Rüþ
 ```
-When the bootloader finished the booting and the firmware took the control, GPIO2 is used to drive the blue led by default (too less GPIOs ESP8266 gives us). But don't worry we still have way to enable the debugging console. The firmware will print some low level information through UART1 (debugging console) and can be helpful if you're facing some difficulty in configuring or developing. 
+When the bootloader finished the booting and the firmware took the control, GPIO2 is used to drive the blue led by default (too less GPIOs ESP8266 gives us). But don't worry we still have way to enable the debugging console. The firmware will print some low level information through UART1 (debugging console) and can be helpful if you're facing some difficulty in configuring or developing.
 
 If you have deployed a private server, to enable the debugging console, please follow the steps:
 
@@ -89,7 +89,7 @@ For Windows users, please follow the steps below.
     - Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
     - Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
 2. Unzip .rar and .zip files
-3. Install the driver for CP2102 ( Windows 7 and later OS may install automatically, if not, download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx)) 
+3. Install the driver for CP2102 ( Windows 7 and later OS may install automatically, if not, download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx))
 4. Open ESP FLASH DOWNLOAD TOOL
 5. Configure like the image below. Please note that the serial port number may be not "COM10" for your computer, it will be different on different computers. In the Device Manager, chose the one looks like "Silicon Labs CP210x USB to UART Bridge".
 6. Click START
@@ -106,8 +106,11 @@ For Linux and Mac users (plus Windows users who have Python installed), please f
 2. Unzip files, put all the .bin files in one folder
 3. Install esptool.py. Open your terminal application and execute command - `pip install esptool` (https://github.com/themadinventor/esptool)
 4. Install the driver for CP2102. Download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx).
-5. Open your terminal application and cd the directory of step 2, and execute this command, `esptool.py -p /dev/tty.SLAB_USBtoUART -b 230400 write_flash --flash_size 32m-c1 0x0000 bootloader.bin 0x1000 user1.bin 0x101000 user2.bin 0x3fc000 esp_init_data_default.bin 0x3fe000 blank.bin` Please Windows users note that the serial port number of Windows isn't "/dev/tty.SLAB_USBtoUART", it should be "COMx" whose full name looks like "Silicon Labs CP210x USB to UART Bridge" in Device Manager.
-
+5. Open your terminal application and enter the directory of step 2, and execute the following command.
+```shell
+esptool.py -p /dev/tty.SLAB_USBtoUART -b 230400 write_flash --flash_size 32m-c1 0x0000 bootloader.bin 0x1000 user1.bin 0x101000 user2.bin 0x3fc000 esp_init_data_default.bin 0x3fe000 blank.bin
+```
+Please Windows users note that the serial port number of Windows isn't "/dev/tty.SLAB_USBtoUART", it should be "COMx" whose full name looks like "Silicon Labs CP210x USB to UART Bridge" in Device Manager.
 
 ### 6. Use Wio Link Offline
 
@@ -136,8 +139,8 @@ The whole project's source code provides a good framework to native program inst
 ***Brief Steps***
 
 1. Download the whole project.
-2. Program. 
-3. Compile. 
+2. Program.
+3. Compile.
 4. Flash.
 
 Now let's start a real practice. In this practice, we will program the Wio Link to read temperature and display the read temperature on an OLED screen, also expose Web of Things APIs for the Grove - Temperature & Humidity sensor to internet.
@@ -150,7 +153,7 @@ If you have git installed, clone the project with the following commands
     cd Wio_Link
     git submodule init
     git submodule update
-    
+
 If you have no git installed, please do the following.
 
 * Download the archive of this project at this link https://github.com/Seeed-Studio/Wio_Link/archive/master.zip
@@ -175,16 +178,16 @@ Now a file named "drivers.json" will appear in the root directory `../../`.
 
 ###### 6.2.2 Program
 
-In the working directory, there should be at least one file named Main.cpp. Main.cpp is like the Arduino sketch file. It always consists of two basic functions - setup() and loop(). You can edit Main.cpp to implement these two functions. Also you can create new header files and source files in this directory. The newly created files which suffixed with .h or .cpp extension will automatically be scanned by Makefile. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project. 
+In the working directory, there should be at least one file named Main.cpp. Main.cpp is like the Arduino sketch file. It always consists of two basic functions - setup() and loop(). You can edit Main.cpp to implement these two functions. Also you can create new header files and source files in this directory. The newly created files which suffixed with .h or .cpp extension will automatically be scanned by Makefile. You can use the APIs from ESP's official SDK, also you can use the grove drivers delivered along with the project.
 
 In this practice we will use the delivered grove drivers in two ways.
 
-> No.1 is to edit connection\_config.json. 
-> 
+> No.1 is to edit connection\_config.json.
+>
 > This is also how the drag-n-drop configuration works. After being added into connection_config.json, the grove will be virtualized into web of things with many APIs exposed. The Wio Link firmware framework will accept network RPC and call specified functions in grove driver, then print the result of called function to network caller in json format.
 
 > No.2 is to use the grove drive as native code.
-> 
+>
 > In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000. In this way, the grove will not be acting as web of things. The grove drivers are only function resources which can be called by your code.
 
 ###### 6.2.2.1 Edit connection_config.json
@@ -193,9 +196,9 @@ First, let's see an example of connection\_config.json file:
 
 ```json
 {
-"board_name": "Wio Link v1.0", 
+"board_name": "Wio Link v1.0",
 "connections": [
-    {"sku": "111020001", "port": "UART0"}, 
+    {"sku": "111020001", "port": "UART0"},
     {"sku": "101020050", "port": "I2C0"}
 ]
 }
@@ -205,7 +208,7 @@ The connection\_config.json file describes the connection schematic of Wio Link/
 
 "board_name" is string value which can be one of "Wio Link v1.0" or "Wio Node v1.0" currently. For this practice we use Wio Link.
 
-"connections" field is a list structure with each item a dictionary structure describes which module is connected to which port. "sku" indicates which module, "port" indicates which port. The value for "sku" can be get by viewing the header file of each grove driver. 
+"connections" field is a list structure with each item a dictionary structure describes which module is connected to which port. "sku" indicates which module, "port" indicates which port. The value for "sku" can be get by viewing the header file of each grove driver.
 
 For this practice, we use Grove - Temperature & Humidity sensor, so open `../../grove_drivers/grove_temp_hum/grove_temp_hum.h`, find the line `//SKU               101020019-ffff`, we get the value for "sku" - `101020019-ffff`. And we're going to plug Grove - Temperature & Humidity to "Digital1" socket of Wio Link, the "port" value for "Digital1" socket is "D1".
 
@@ -213,7 +216,7 @@ Now the content of connection\_config.json file is:
 
 ```json
 {
-"board_name": "Wio Link v1.0", 
+"board_name": "Wio Link v1.0",
 "connections": [
     {"sku": "101020019-ffff", "port": "D1"}
 ]
@@ -231,7 +234,7 @@ As we already configured Grove - Temperature & Humidity in `connection_config.js
     ../../pre_build.py
     ls
     >> Main.h Main.cpp connection_config.json connection_config.yaml rpc_server_registration.cpp  grove_temp_hum_gen.cpp grove_temp_hum_gen.h
-    
+
 The content of Main.h is
 
 ```c
@@ -250,15 +253,15 @@ The variable for the instance of Grove - Temperature & Humidity's driver Class i
     float celsius_degree;
     GroveTempHumD1_ins->read_temperature(&celsius_degree);
     ...
-    
-Now let's add in the OLED screen's driver. 
+
+Now let's add in the OLED screen's driver.
 
     cp ../../grove_drivers/grove_oled_12864/* .
-    
+
 Plug Grove - OLED Display 0.96'' to the I2C socket of Wio Link. From the content of `../../boards.json`, find I2C interface of Wio Link v1.0 board:
 
     "I2C0": { "type": "I2C", "pinsda": 4, "pinscl": 5 }
-    
+
 Continue to edit Main.cpp
 
     ...
@@ -271,7 +274,7 @@ Continue to edit Main.cpp
     oled->write_string(0,0,"Temp: ");
     ...
     oled->write_float(0, 6, celsius_degree, 2);
-    
+
 The final Main.cpp:
 
 ```c++
@@ -313,7 +316,7 @@ void loop()
 ```
 
 > Programming Notes
-> 
+>
 > 1. Never delay the loop over 20ms, that will cause the watchdog timeout
 > 2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2. You need to change the macro in `user_config.h`: `#define ENABLE_DEBUG_ON_UART1  1`. This will enable console output but also will disable the BLUE status led.
 
@@ -321,7 +324,7 @@ void loop()
 
 First, we need to install the toolchain for ESP8266. Please refer to this chapter: https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide#21-esp8266-cross-compile-toolchain
 
-There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. It also reads in connection_config.json to determine which grove driver should be compiled and generates required files for compilation based on drivers.json. 
+There's a python script 'build_firmware.py' which helps to compile the project. build_firmware.py calls make to do the compilation and generates the variables needed by Makefile. It also reads in connection_config.json to determine which grove driver should be compiled and generates required files for compilation based on drivers.json.
 
 By default, build_firmware.py will compile both user1.bin and user2.bin. In some developing cases, you just want to compile user1.bin or user2.bin, you can do this by:
 
@@ -347,7 +350,7 @@ Now let's compile the project:
 
     chmod a+x ../../build_firmware.py
     ../../build_firmware.py
-    
+
 If no fail, user1.bin and user2.bin will be generated.
 
 ###### 6.2.2.4 Flash the firmware
@@ -357,6 +360,5 @@ Based on the above section "5. Repair Bricked Wio Link", choose the path of user
 Another method to flash the firmware for Linux/Mac users is to use the esptool-ck: https://github.com/igrr/esptool-ck
 
     esptool -cp /dev/tty.SLAB_USBtoUART -cd nodemcu -cb 921600 -ca 0x1000 -cf user1.bin -ca 0x101000 -cf user2.bin
-    
-With esptool-ck, the reset of Wio Link board will be handled in background.
 
+With esptool-ck, the reset of Wio Link board will be handled in background.
