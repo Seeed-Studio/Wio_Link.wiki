@@ -82,23 +82,31 @@ If you haven't deployed a private server, please re-flash the Wio Link with [the
 
 ### 5. Repair Bricked Wio Link
 
-Follow the steps below:
+For Windows users, please follow the steps below.
 
 1. Download files:
-    1. Flash tool: http://bbs.espressif.com/download/file.php?id=856 (only works with Windows)
-    2. Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
-    3. Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
+    - Flash tool: http://bbs.espressif.com/download/file.php?id=856 (only works with Windows)
+    - Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
+    - Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
 2. Unzip .rar and .zip files
-3. Install the driver for CP2102 ( Windows 7+ may install automatically) 
+3. Install the driver for CP2102 ( Windows 7 and later OS may install automatically, if not, download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx)) 
 4. Open ESP FLASH DOWNLOAD TOOL
-5. Configure like picture below
+5. Configure like the image below. Please note that the serial port number may be not "COM10" for your computer, it will be different on different computers. In the Device Manager, chose the one looks like "Silicon Labs CP210x USB to UART Bridge".
 6. Click START
 7. Press and hold FUNCTION key, then press RESET key, then release both
 8. The download should begin, if not, please redo step 6~7.
 
 ![](http://www.seeedstudio.com/wiki/images/7/7d/Esp_flash_download_tool_cinfig.png)
 
-After this, you may add this node as a new one to your account with the mobile App.
+For Linux and Mac users (plus Windows users who have Python installed), please follow these steps.
+
+1. Download files:
+    - Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
+    - Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
+2. Unzip files, put all the .bin files in one folder
+3. Install esptool.py. Open your terminal application and execute command - `pip install esptool` (https://github.com/themadinventor/esptool)
+4. Install the driver for CP2102. Download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx).
+5. Open your terminal application and cd the directory of step 2, and execute this command, `esptool.py -p /dev/tty.SLAB_USBtoUART -b 230400 write_flash --flash_size 32m-c1 0x0000 bootloader.bin 0x1000 user1.bin 0x101000 user2.bin 0x3fc000 esp_init_data_default.bin 0x3fe000 blank.bin` Please Windows users note that the serial port number of Windows isn't "/dev/tty.SLAB_USBtoUART", it should be "COMx" whose full name looks like "Silicon Labs CP210x USB to UART Bridge" in Device Manager.
 
 
 ### 6. Use Wio Link Offline
