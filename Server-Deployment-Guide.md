@@ -232,23 +232,55 @@ step 3) If you want to encrypt the communication, a web sever is still needed to
 
 The lean server can run in two modes: online mode and offline mode. If it works in the online mode, at the beginning of startup process, the server will connect to the Main Server (OTA server, where the user information and nodes information are stored) to pull down the nodes information including the encryption keys. Then store these information in a local file for offline use. If the server works in the offline mode, it reads in the stored information at the beginning.
 
-**Change the configuration**
+### 3.2.1 Modify the configuration
+
+Open server_lean.py with your favorite editor, and modify the configuration section.
 
 ```python
 ########################################
 #Configurations
+#
 #Set the OTA server which is used by the Wio Links
 #This script will connect to OTA server to fetch node informations.
-#Options: china, international, custom
-OTA_SERVER='china'
-#Set the address of the OTA server if OTA_SERVER is set to 'custom'
-#Only applies when OTA_SERVER='custom'
-CUSTOM_OTA_SERVER_ADDR='https://192.168.31.126'
+#Options: chinese, global_old, global_new, customize
+OTA_SERVER='customize'
+
+#Set the tokens when seeed server(chinese, global new and old),
+#Get token from https://wio.seeed.io/login
+#Note: all seeed server have same user token
+TOKENS = ["your token"]
+
+#Set the address of the OTA server if OTA_SERVER is set to 'customize'
+#Only applies when OTA_SERVER='customize'
+CUSTOM_OTA_SERVER_ADDR='http://192.168.31.12:8080'
 
 #Set the accounts which will be used when logging in the OTA server
 #Set each account with a key-value pair in which the pattern is email:password
-ACCOUNTS={'email@example.com':'password', 'email2@example.com':'password'}
+ACCOUNTS={'email':'password'}
+
+########################################
 ```
+
+#### 3.2.1.1 Connect to a full private server
+
+If you deployed a full private server, you can configure the lean server to connect it. You need to modify 3 lines
+
+- `OTA_SERVER='customize'`
+- `CUSTOM_OTA_SERVER_ADDR='URL-of-your-private-server'` e.g. http://192.168.31.12:8080
+- `ACCOUNTS={'email':'password'}`
+
+#### 3.2.1.2 Connect to a SEEED server
+
+As the SEEED servers refer user database from bazaar, you need to get a access token via this web page - https://wio.seeed.io/login. After logging in, the web page will display some text like
+
+`{"token": "<token>", "user_id": #########}`
+
+Set down the `<token>` part which will be used in next step.
+
+Modify the following lines
+
+- `OTA_SERVER='global_new'` This varies with your server choice.
+- `TOKENS = ["your token"]` Replace "your token" with the `<token>` you just set down
 
 **Start the server**
 
@@ -259,24 +291,24 @@ Online mode:
 Offline mode:
 
     python ./server_lean.py --mode=offline &
-    
-## 3.3 How to tell the node to connect the lean server?
 
+# 4. How to Use the Local Servers
+## 4.1 How to use the full private server?
 
-For Android: 
+You can configure your App to communicate with the private server with the following steps.
 
-Step 1) Left sweep on a **online** Wio item.
+1. Logout your App if you already logged into one of the Seeed servers.
+2. At the login interface, click "Server Location"
+3. Select "Customize Server", and then input the URL of your private server. e.g. http://your-ip-address:8080 or https://your-ip-address . Then "Save".
+4. Sign up new account and login.
 
-Step 2) Click "Setting".
+This is the video tutorial - https://youtu.be/qIdtKa0-xvs
 
-Step 3) Switch on "Exchange Server" and input the URL of your lean server, it's http://ip-address:8080 by default.
+## 4.2 How to use the local lean server?
 
-![image](http://www.seeedstudio.com/wiki/images/4/49/QQ20160427-0.png)
+When adding a new Wio device, the default data exchange server is the same as the OTA server. To let the Wio device exchange data via your local lean server, you can configure with the App.
 
-For iOS:
-
-![image](http://www.seeedstudio.com/wiki/images/1/11/QQ20160427-1.png)
-
+This is the video tutorial - https://youtu.be/y_X_cUtbRGs
 
 
 
