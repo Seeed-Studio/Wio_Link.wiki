@@ -84,7 +84,7 @@ As we said above - the firmware will shut down the debugging printing to spare G
      - The first is to use the [wio-cli](https://github.com/Seeed-Studio/wio-cli) if you have Python in your OS and Wi-Fi networking in your computer.
      - The second is to use the raw command via the built-in serial port.
 
-##### Use the wio-cli
+#### Use the wio-cli
 
 Firstly, please follow the guide in the [README page](https://github.com/Seeed-Studio/wio-cli) to install wio-cli if you haven't. Then press the `CONFIG` button over 5 seconds and release it, this will put the Wio device into configuration mode. Now configure your computer's Wi-Fi to connect the SSID exposed from the Wio device, whose name will be like `Wio_XXXXXX` where XXXXXX is the HEX string of the last three bytes of the MAC address of the Wio device. With this done, open your favorite terminal application, and execute:
 
@@ -98,7 +98,7 @@ You will get the response like this which indicates the success of your operatio
 Setting success!! Device will reboot!!
 ```
 
-##### Use the raw command via built-in serial port
+#### Use the raw command via built-in serial port
 
 There's a built-in usb to serial convertor onboard which connects to the UART0 of ESP8266. When the Wio device's put into **configuration mode**, UART0 acts as a raw command interface. Here we're introducing a few useful commands you may utilize. To use these commands, plug your Wio device to your computer, and connect the serial port with your favorite serial port terminal application and baud rate 115200. Press the `CONFIG` button over 5 seconds and release it, this will put the Wio device into configuration mode. Now send out one of the following commands:
 
