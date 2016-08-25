@@ -224,13 +224,13 @@ In the working directory, there should be at least one file named Main.cpp. Main
 
 In this practice we will use the delivered grove drivers in two ways.
 
-> No.1 is to edit connection\_config.json.
->
-> This is also how the drag-n-drop configuration works. After being added into connection_config.json, the grove will be virtualized into web of things with many APIs exposed. The Wio Link firmware framework will accept network RPC and call specified functions in grove driver, then print the result of called function to network caller in json format.
+No.1 is to edit connection\_config.json.
 
-> No.2 is to use the grove drive as native code.
->
-> In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000. In this way, the grove will not be acting as web of things. The grove drivers are only function resources which can be called by your code.
+This is also how the drag-n-drop configuration works. After being added into connection_config.json, the grove will be virtualized into web of things with many APIs exposed. The Wio Link firmware framework will accept network RPC and call specified functions in grove driver, then print the result of called function to network caller in json format.
+
+No.2 is to use the grove drive as native code.
+
+In this way, you can just copy the files under the grove's folder into users_build/local_user_00000000000000000000, then include the header file in your code and call functions. The makefile will automatically search the files under users_build/local_user_00000000000000000000. In this way, the grove will not be acting as web of things. The grove drivers are only function resources which can be called by your code.
 
 ###### 6.2.2.1 Edit connection_config.json
 
@@ -357,10 +357,10 @@ void loop()
 }
 ```
 
-> Programming Notes
->
-> 1. Never delay the loop over 20ms, that will cause the watchdog timeout
-> 2. You can use Serial1.printf to print debugging messages, and view the messages through UART1 whose TX pin is 2. You need to change the macro in `user_config.h`: `#define ENABLE_DEBUG_ON_UART1  1`. This will enable console output but also will disable the BLUE status led.
+Programming Notes
+
+1. Never delay the loop over 20ms, that will cause the watchdog timeout
+2. You can use Serial1.print to print debugging messages, and view the messages through [debug console](#4-debug-console).
 
 ###### 6.2.2.3 Compile
 
