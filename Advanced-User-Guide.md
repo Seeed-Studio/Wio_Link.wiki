@@ -8,7 +8,7 @@ Wio Link is designed to simplify your IoT development. It is an ESP8266 based Wi
 * Output DC Current: VCC: 1000mA MAX
 * Operating Voltage : 3.3V
 * Charge Current: 500mA MAX
-* Flash Memory: 4MByte  
+* Flash Memory: 4MByte
 * Size:  55mm*48mm
 * Weight: 26g
 * CE/FCC/IC Certified
@@ -36,7 +36,7 @@ Note 2: The description here for status leds are not applicable for the hardware
 
 Assuming that user has finished the configure operation and Wio Link can join WiFi router now, the following are steps Wio Link will take to connect to the server:
 
-![](http://www.seeedstudio.com/wiki/images/7/7a/QQ20151027-0.png)
+![](http://wiki.seeedstudio.com/images/7/7a/QQ20151027-0.png)
 
 ### 4. Debug Console
 
@@ -63,22 +63,64 @@ jump to run user1 @ 1000
 
 Rüþ
 ```
-When the bootloader finished the booting and the firmware took the control, GPIO2 is used to drive the blue led by default (too less GPIOs ESP8266 gives us). But don't worry we still have way to enable the debugging console. The firmware will print some low level information through UART1 (debugging console) and can be helpful if you're facing some difficulty in configuring or developing.
+When the bootloader finished the booting and the firmware took the control, GPIO2 is used to drive the blue led by default (too less GPIOs ESP8266 gives us). But don't worry we still have ways to enable the debugging console, to see the debugging messages printed by the Wio firmware. Those messages are produced during the development of the firmware, but also can be helpful if you're facing some difficulty in configuring or developing.
 
-If you have deployed a private server, to enable the debugging console, please follow the steps:
+To enable the debugging console, please follow the steps below:
 
-1) Find a usb to serial convertor, connect GPIO2 (indicated by screen silk "2") to the RX pin of the convertor, and also the Ground line.
+Step 1 - Prepare the hardware.
 
-![image](https://cloud.githubusercontent.com/assets/5130185/14487690/b29b661c-0196-11e6-9042-8d87680cf20b.png)
+Find a usb to serial convertor, connect GPIO2 (indicated by screen silk "2") to the RX pin of the convertor, and also the Ground line.
 
-2) Change ENABLE_DEBUG_ON_UART1 to 1 in user_config.h
+![wio-link-debug-serial](https://cloud.githubusercontent.com/assets/5130185/17958994/01754f3a-6ad0-11e6-8ae9-86a80b563cb6.png)
 
-3) OTA the Wio Link at least once to update the firmware to the new one having debugging enabled.
+Open your favorite serial port terminal application, and connect the serial port of your usb to serial convertor with baud rate **74880**. Test the connection by pressing the `RESET` button to reboot the Wio device, if everything is correct, you will see the above booting messages in your serial port terminal application. Then we can move on to the step 2.
 
-4) Change the baud rate of your terminal software to 74880.
+Step 2 - Enable the firmware to print debugging messages through UART1.
 
+As we said above - the firmware will shut down the debugging printing to spare GPIO2 to drive the blue LED by default. Now we get to recover the ability of debugging printing.
 
-If you haven't deployed a private server, please re-flash the Wio Link with [the firmware having debugging enabled](http://www.seeedstudio.com/wiki/images/9/92/Firmware_of_wiolink.zip), but one thing should be noticed that the debugging printing will be disabled after you OTAed the Wio Link once again because the firmware at SEEED's server disabled debugging by default.
+ 1. Make sure the version of the firmware >= 1.2. You can easily achieve this by OTA update the Wio device once again.
+ 2. Turn on the switch of debugging printing. You have two choices to do this.
+     - The first is to use the [wio-cli](https://github.com/Seeed-Studio/wio-cli) if you have Python in your OS and Wi-Fi networking in your computer.
+     - The second is to use the raw command via the built-in serial port.
+
+##### Use the wio-cli
+
+Firstly, please follow the guide in the [README page](https://github.com/Seeed-Studio/wio-cli) to install wio-cli if you haven't. Then press the `CONFIG` button over 5 seconds and release it, this will put the Wio device into configuration mode. Now configure your computer's Wi-Fi to connect the SSID exposed from the Wio device, whose name will be like `Wio_XXXXXX` where XXXXXX is the HEX string of the last three bytes of the MAC address of the Wio device. With this done, open your favorite terminal application, and execute:
+
+```shell
+wio config --debug on
+```
+
+You will get the response like this which indicates the success of your operation.
+
+```shell
+Setting success!! Device will reboot!!
+```
+
+##### Use the raw command via built-in serial port
+
+There's a built-in usb to serial convertor onboard which connects to the UART0 of ESP8266. When the Wio device's put into **configuration mode**, UART0 acts as a raw command interface. Here we're introducing a few useful commands you may utilize. To use these commands, plug your Wio device to your computer, and connect the serial port with your favorite serial port terminal application and baud rate 115200. Press the `CONFIG` button over 5 seconds and release it, this will put the Wio device into configuration mode. Now send out one of the following commands:
+
+- `VERSION` - This command gets the version of the current firmware.
+- `DEBUG` - This command gets the status of the debugging printing flag, result will be 0 or 1.
+- `ENDEBUG: [0 or 1]` - This command sets the debugging printing flag.
+
+Note: The EOL can be omitted.
+
+Back to the point, to enable the debugging printing, we should send out
+
+```
+ENDEBUG: 1
+```
+If the setting takes effect, the serial will response
+```
+ok
+ok
+ok
+```
+
+Finally, one thing should be clarified again that once you enabled the debugging printing, the blue LED will blink _randomly_ (apparently, actually it blinks when UART1 transmits data). Disabling of debugging printing will give back the normal blue LED.
 
 ### 5. Repair Bricked Wio Link
 
@@ -87,7 +129,7 @@ For Windows users, please follow the steps below.
 1. Download files:
     - Flash tool: http://bbs.espressif.com/download/file.php?id=856 (only works with Windows)
     - Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
-    - Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
+    - Bootloader binary and other binaries: http://wiki.seeedstudio.com/images/4/4b/Esp8266sdk1.4.1.zip
 2. Unzip .rar and .zip files
 3. Install the driver for CP2102 ( Windows 7 and later OS may install automatically, if not, download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx))
 4. Open ESP FLASH DOWNLOAD TOOL
@@ -96,13 +138,13 @@ For Windows users, please follow the steps below.
 7. Press and hold FUNCTION key, then press RESET key, then release both
 8. The download should begin, if not, please redo step 6~7.
 
-![](http://www.seeedstudio.com/wiki/images/7/7d/Esp_flash_download_tool_cinfig.png)
+![](http://wiki.seeedstudio.com/images/7/7d/Esp_flash_download_tool_cinfig.png)
 
 For Linux and Mac users (plus Windows users who have Python installed), please follow these steps.
 
 1. Download files:
     - Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
-    - Bootloader binary and other binaries: http://www.seeedstudio.com/wiki/images/4/4b/Esp8266sdk1.4.1.zip
+    - Bootloader binary and other binaries: http://wiki.seeedstudio.com/images/4/4b/Esp8266sdk1.4.1.zip
 2. Unzip files, put all the .bin files in one folder
 3. Install esptool.py. Open your terminal application and execute command - `pip install esptool` (https://github.com/themadinventor/esptool)
 4. Install the driver for CP2102. Download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx).
@@ -120,7 +162,7 @@ Please refer to https://github.com/esp8266/Arduino
 
 The board configuration is like this:
 
-![](http://www.seeedstudio.com/wiki/images/5/50/QQ20160419-0.png)
+![](http://wiki.seeedstudio.com/images/5/50/QQ20160419-0.png)
 
 One thing must be noticed that the power supply of Grove sockets is controlled by a MOSFET switch which is gated by GPIO 15. So you must pull up GPIO 15 in your Arduino sketch to power on the Grove system:
 
