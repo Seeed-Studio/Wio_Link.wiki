@@ -1,4 +1,4 @@
-Below is the built-in Grove APIs list. You can find latest APIs on App's APIs page.
+Belo### w is the built-in Grove APIs list. You can find latest APIs on App's APIs page.
 
 |Grove/Module Name|APIs (Update on 2017-04-20)|
 |----------|---|
@@ -195,3 +195,21 @@ Below is the built-in Grove APIs list. You can find latest APIs on App's APIs pa
 ||"POST /v1/node/GroveLedWs2812D0/stop_rainbow_flow"|
 |GroveVolDivider|"GET /v1/node/GroveVolDividerA0/voltage_x3 -> float volt"|
 ||"GET /v1/node/GroveVolDividerA0/voltage_x10 -> float volt"
+
+### All event APIs
+||APIs|
+|----------|---|
+||"Event GroveButtonD0 button_pressed"|
+||"Event GenericDInD0 input_changed"|
+||"Event GenericDInD0 input_rise"|
+||"Event GenericDInD0 input_fall"|
+||"Event GroveEncoderUART0 encoder_position"|
+||"Event GroveUARTUART0 uart_rx"|
+||"Event GroveIRRecvD0 ir_recv_data_hex"|
+||"Event GroveIRRecvD0 ir_recv_data_len"|
+||"Event GroveGestureI2C0 gesture"|
+||"Event GroveIRDistanceInterrupterD1 ir_approached"
+||"Event GroveIRRecvD0 ir_recv_data_hex"|
+||"Event GroveIRRecvD0 ir_recv_data_len"|
+||"Event GroveMagneticSwitchD0 mag_approached"|
+||"Event GrovePIRMotionD0 ir_moved"|
