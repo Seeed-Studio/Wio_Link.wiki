@@ -1,4 +1,4 @@
-Belo### w is the built-in Grove APIs list. You can find latest APIs on App's APIs page.
+### Below is the built-in Grove APIs list. You can find latest APIs on App's APIs page.
 
 |Grove/Module Name|APIs (Update on 2017-04-20)|
 |----------|---|
