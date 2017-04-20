@@ -1,4 +1,4 @@
-####Contents
+### Contents
 
 * [API Reference](http://seeed-studio.github.io/Wio_Link/)
 * [Server Deployment Guide](https://github.com/Seeed-Studio/Wio_Link/wiki/Server-Deployment-Guide)
