@@ -196,7 +196,7 @@
 |GroveVolDivider|"GET /v1/node/GroveVolDividerA0/voltage_x3 -> float volt"|
 ||"GET /v1/node/GroveVolDividerA0/voltage_x10 -> float volt"
 
-### All event APIs
+### All built-in event APIs
 ||APIs|
 |----------|---|
 ||"Event GroveButtonD0 button_pressed"|
