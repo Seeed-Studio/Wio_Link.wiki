@@ -25,7 +25,7 @@
 ||"POST /v1/node/CytronMD13SUART0/direction/{int direction}"|
 ||"POST /v1/node/CytronMD13SUART0/speed_dir/{float speed}/{int direction}"|
 |GroveElecMagnet|"GET /v1/node/GroveElecMagnetD1/onoff_status -> int onoff"|
-|GroveElecMagnet|"POST /v1/node/GroveElecMagnetD1/onoff/{int onoff}"|
+||"POST /v1/node/GroveElecMagnetD1/onoff/{int onoff}"|
 |GroveEL|"GET /v1/node/GroveELD0/onoff_status -> int onoff"|
 ||"POST /v1/node/GroveELD0/onoff/{int onoff}"
 |GenericDIn|"GET /v1/node/GenericDInD0/edge_rise_since_last_read -> uint32_t rises"|
@@ -112,7 +112,7 @@
 ||"POST /v1/node/GroveMP3V2UART0/index_to_play/{uint8_t index}"|
 ||"POST /v1/node/GroveMP3V2UART0/prev"|
 ||"POST /v1/node/GroveMP3V2UART0/volume/{uint8_t volume}"|
-|GroveMagneticSwitct|"GET /v1/node/GroveMagneticSwitchD0/approach -> uint8_t mag_approach"|
+|GroveMagneticSwitch|"GET /v1/node/GroveMagneticSwitchD0/approach -> uint8_t mag_approach"|
 ||"Event GroveMagneticSwitchD0 mag_approached"|
 |GroveLuminance|"GET /v1/node/GroveLuminanceA0/luminance -> float lux"
 |GrovePIRMotion|"GET /v1/node/GrovePIRMotionD0/approach -> uint8_t approach"|
