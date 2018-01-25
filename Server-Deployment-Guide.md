@@ -131,6 +131,7 @@ Then save the file, logout and login, test if the PATH is set correctly by input
     pip install pycrypto
     pip install PyYaml
     pip install tornado-cors
+    pip install psutil
 
 note: if you get error that "Python.h" not found, install the python-dev with:
 
