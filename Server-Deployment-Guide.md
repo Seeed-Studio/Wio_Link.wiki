@@ -78,6 +78,10 @@ If unfortunately you stopped the container, start it again with:
     docker start p1
     docker ps -l
 
+Some public cloud docker container service may have healthy checking functionality, and may assume falsely that the command in this Wio Link container has exit. In this case, please specify the following command as the container `Command` parameter in the GUI/Console provided by this public cloud service:
+
+    python /root/esp8266_iot_node/server.py
+
 ## 1.4 Tip for backup
 
 The container mounts a point of host system into /root/esp8266_iot_node dir of container. You can locate the volume on the host by utilizing the ‘docker inspect’ command.
