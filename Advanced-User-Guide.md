@@ -129,7 +129,7 @@ For Windows users, please follow the steps below.
 1. Download files:
     - Flash tool: http://bbs.espressif.com/download/file.php?id=856 (only works with Windows)
     - Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
-    - Bootloader binary and other binaries: http://wiki.seeedstudio.com/images/4/4b/Esp8266sdk1.4.1.zip
+    - Bootloader binary and other binaries: https://github.com/SeeedDocument/Wio_Link/blob/master/resource/esp8266sdk1.4.1.zip?raw=true
 2. Unzip .rar and .zip files
 3. Install the driver for CP2102 ( Windows 7 and later OS may install automatically, if not, download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx))
 4. Open ESP FLASH DOWNLOAD TOOL
