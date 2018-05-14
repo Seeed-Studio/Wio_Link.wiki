@@ -138,7 +138,7 @@ For Windows users, please follow the steps below.
 7. Press and hold FUNCTION key, then press RESET key, then release both
 8. The download should begin, if not, please redo step 6~7.
 
-![](http://wiki.seeedstudio.com/images/7/7d/Esp_flash_download_tool_cinfig.png)
+![](https://user-images.githubusercontent.com/5130185/39986049-1681bf2e-5793-11e8-8717-3aa080407edf.png)
 
 For Linux and Mac users (plus Windows users who have Python installed), please follow these steps.
 
@@ -162,7 +162,7 @@ Please refer to https://github.com/esp8266/Arduino
 
 The board configuration is like this:
 
-![](http://wiki.seeedstudio.com/images/5/50/QQ20160419-0.png)
+![](https://user-images.githubusercontent.com/5130185/39986161-6f805770-5793-11e8-899e-22578a81222d.png)
 
 One thing must be noticed that the power supply of Grove sockets is controlled by a MOSFET switch which is gated by GPIO 15. So you must pull up GPIO 15 in your Arduino sketch to power on the Grove system:
 
