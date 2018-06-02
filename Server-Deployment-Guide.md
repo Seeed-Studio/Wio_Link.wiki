@@ -130,7 +130,7 @@ Then save the file, logout and login, test if the PATH is set correctly by input
 
 ## 2.2 Python modules required
 
-    pip install tornado
+    pip install 'tornado<5'
     pip install PyJWT
     pip install pycrypto
     pip install PyYaml
