@@ -106,7 +106,7 @@ There's a built-in usb to serial convertor onboard which connects to the UART0 o
 - `DEBUG` - This command gets the status of the debugging printing flag, result will be 0 or 1.
 - `ENDEBUG: [0 or 1]` - This command sets the debugging printing flag.
 
-Note: The EOL can be omitted.
+Note: The EOL can be `\r\n`.
 
 Back to the point, to enable the debugging printing, we should send out
 
