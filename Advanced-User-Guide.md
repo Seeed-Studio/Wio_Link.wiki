@@ -136,7 +136,7 @@ For Windows users, please follow the steps below.
 5. Configure like the image below. Please note that the serial port number may be not "COM10" for your computer, it will be different on different computers. In the Device Manager, chose the one looks like "Silicon Labs CP210x USB to UART Bridge".
 6. Click START
 7. Press and hold FUNCTION key, then press RESET key, then release both
-8. The download should begin, if not, please redo step 6~7.
+8. The download should begin, if not, please redo step 6~7. Also, make sure the Baud rate matches the COM port bit rate (look under Windows Device Manager -> COM & LPT ports-> Properties -> Port settings).
 
 ![](https://user-images.githubusercontent.com/5130185/39986049-1681bf2e-5793-11e8-8717-3aa080407edf.png)
 
