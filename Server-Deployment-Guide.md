@@ -22,17 +22,17 @@ Add the following lines to /etc/apache2/sites-available/default-ssl.conf:
 
 ```
                 BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
-    
+
                 ProxyRequests Off
                 ProxyPreserveHost On
                 <Proxy *>
                          Order deny,allow
                         Allow from all
                 </Proxy>
-    
+
                 ProxyPass /v1/node/event ws://127.0.0.1:8080/v1/node/event
                 ProxyPassReverse /v1/node/event ws://127.0.0.1:8080/v1/node/event
-    
+
                 ProxyPass /v1 http://127.0.0.1:8080/v1
                 ProxyPassReverse /v1 http://127.0.0.1:8080/v1
 ```
@@ -40,12 +40,12 @@ Add the following lines to /etc/apache2/sites-available/000-default.conf:
 ```
 		        ProxyRequests Off
 		        ProxyPreserveHost On
-		
+
 		        ProxyPass /v1/node/resources http://127.0.0.1:8080/v1/node/resources
 		        ProxyPassReverse /v1/node/resources http://127.0.0.1:8080/v1/node/resources
 ```
 
-Save and restart the apache server: 
+Save and restart the apache server:
 ```
 sudo service apache2 restart
 ```
@@ -71,13 +71,13 @@ docker images
 ## 1.3 Start the container
 
 ```
-docker run -itd --name wio --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node killingjacky/wio_link
+docker run -itd --name wio --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/wio killingjacky/wio_link
 ```
 
 Or for ARM platform
 
 ```
-docker run -itd --name wio --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node armhf.registry.marina.io/killingjacky/wio_link
+docker run -itd --name wio --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/wio armhf.registry.marina.io/killingjacky/wio_link
 ```
 
 This will start a container from `killingjacky/wio_link`  image, and run it in daemon mode. The container will start automatically when the system boots up.
@@ -87,23 +87,25 @@ docker ps -l    #To confirm that a container named wio is running right there.
 ```
 Then you can attach to the console of the container with:
 ```
-docker attach p1
+docker attach wio
 ```
 
 Then edit the file /root/wio/config.py with your domain / IP.
 ```
-vim /root/esp8266_iot_node/config.py
+vim /root/wio/config.py
 ```
 
 Restart the server:
-``` 
-supervisorctl restart esp8266
+```
+supervisorctl restart wio
 ```
 Then ctrl+p ctrl+q to quit the console. **Please note that do not use `exit` to logout the shell, that will cause the container stopped.**
 
 If unfortunately you stopped the container, start it again with:
 
-    docker start p1
+```shell
+docker start wio
+```
 
 Some public cloud docker container service may have healthy checking functionality, and may assume falsely that the command in this Wio Link container has exit. In this case, please specify the following command as the container `Command` parameter in the GUI/Console provided by this public cloud service:
 
@@ -113,7 +115,7 @@ Some public cloud docker container service may have healthy checking functionali
 
 The container mounts a point of host system into /root/wio dir of container. You can locate the volume on the host by utilizing the ‘docker inspect’ command.
 
-    docker inspect p1
+    docker inspect wio
 
 The output will provide details on the container configurations including the volumes. The output should look something similar to the following:
 
@@ -123,7 +125,7 @@ Mounts": [
     {
         "Name": "fac362...80535",
         "Source": "/var/lib/docker/volumes/fac362...80535/_data",
-        "Destination": "/root/esp8266_iot_node",
+        "Destination": "/root/wio",
         "Driver": "local",
         "Mode": "",
         "RW": true
@@ -227,7 +229,7 @@ stderr_logfile=/root/supervisor_log/err.txt
 environment=PATH="/opt/xtensa-lx106-elf/bin:%(ENV_PATH)s"
 ```
 
-Start the process by: 
+Start the process by:
 
 ```shell
 sudo mkdir -p /root/supervisor_log
@@ -249,10 +251,10 @@ Install the firewall and configure the blocking rules:
     ufw deny 8080
     ufw enable
     ufw status
-    supervisorctl restart esp8266    #the firewall rules take effect only after restart of server.py
+    supervisorctl restart wio    #the firewall rules take effect only after restart of server.py
 
 
-​    
+​
 # 3. Deploy a Local Lean Data Exchange Server
 
 Imagine such an application scenario: The network between users' and Wio Link server (official) is not so smooth but users' application requires the data exchange fast. The user wants to deploy a local server, but the target machine is not a powerful computer, e.g. Raspberry Pi.
@@ -261,7 +263,7 @@ In this situation, user can deploy a lean data exchange server locally, but stil
 
 Wio Link connects servers in two channels. One is for OTA, another is for data query and event delivery. The OTA channel is only used when Wio Link's firmware is being updated. In other time, Wio Link uses data exchange channel to communicate with upper application caller.
 
-Before we dive into detailed guide, please notice first that the local lean server will conflict with the full function server because they use the same network port. So if you already deployed a full function server, please don't install lean server at the same machine. 
+Before we dive into detailed guide, please notice first that the local lean server will conflict with the full function server because they use the same network port. So if you already deployed a full function server, please don't install lean server at the same machine.
 
 ## 3.1 How to deploy?
 
