@@ -38,11 +38,11 @@ Add the following lines to /etc/apache2/sites-available/default-ssl.conf:
 ```
 Add the following lines to /etc/apache2/sites-available/000-default.conf:
 ```
-		        ProxyRequests Off
-		        ProxyPreserveHost On
+                ProxyRequests Off
+                ProxyPreserveHost On
 
-		        ProxyPass /v1/node/resources http://127.0.0.1:8080/v1/node/resources
-		        ProxyPassReverse /v1/node/resources http://127.0.0.1:8080/v1/node/resources
+                ProxyPass /v1/node/resources http://127.0.0.1:8080/v1/node/resources
+                ProxyPassReverse /v1/node/resources http://127.0.0.1:8080/v1/node/resources
 ```
 
 Save and restart the apache server:
