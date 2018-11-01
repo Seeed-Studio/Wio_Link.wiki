@@ -12,79 +12,106 @@ Please refer to this web page for detailed guide: https://www.digitalocean.com/c
 
 Enable proxy module of apache:
 
-    sudo a2enmod proxy
-    sudo a2enmod proxy_http
-    sudo a2enmod proxy_wstunnel
+```shell
+sudo a2enmod proxy
+sudo a2enmod proxy_http
+sudo a2enmod proxy_wstunnel
+```
 
 Add the following lines to /etc/apache2/sites-available/default-ssl.conf:
 
+```
                 BrowserMatch "MSIE [17-9]" ssl-unclean-shutdown
-
+    
                 ProxyRequests Off
                 ProxyPreserveHost On
                 <Proxy *>
                          Order deny,allow
                         Allow from all
                 </Proxy>
-
+    
                 ProxyPass /v1/node/event ws://127.0.0.1:8080/v1/node/event
                 ProxyPassReverse /v1/node/event ws://127.0.0.1:8080/v1/node/event
-
+    
                 ProxyPass /v1 http://127.0.0.1:8080/v1
                 ProxyPassReverse /v1 http://127.0.0.1:8080/v1
-                
+```
 Add the following lines to /etc/apache2/sites-available/000-default.conf:
-
+```
 		        ProxyRequests Off
 		        ProxyPreserveHost On
 		
 		        ProxyPass /v1/node/resources http://127.0.0.1:8080/v1/node/resources
 		        ProxyPassReverse /v1/node/resources http://127.0.0.1:8080/v1/node/resources
+```
 
 Save and restart the apache server: 
-
-    sudo service apache2 restart
+```
+sudo service apache2 restart
+```
 
 ## 1.2 Pull down the image
 
-    docker pull killingjacky/wio_link
-    docker images
+```
+docker pull killingjacky/wio_link
+```
 
+If you're running this on an ARM (armv7 / armhf) platform e.g. Raspberry Pi
+
+```
+docker pull armhf.registry.marina.io/killingjacky/wio_link
+```
+
+Then confirm that the image has been pulled down successfully
+
+```
+docker images
+```
 
 ## 1.3 Start the container
 
-    docker run -itd  --name p1 --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node killingjacky/wio_link
-    docker ps -l
+```
+docker run -itd --name wio --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node killingjacky/wio_link
+```
 
-This will start a container from killingjacky/pion-one-server image, and run in daemon mode. The container will start automatically when the system boots up.
+Or for ARM platform
 
-You can attach to the console of the container with:
+```
+docker run -itd --name wio --restart=always -p 127.0.0.1:8080:8080 -p 8081:8081 -p 8000:8000 -p 8001:8001 -v /root/esp8266_iot_node armhf.registry.marina.io/killingjacky/wio_link
+```
 
-    docker attach p1
+This will start a container from `killingjacky/wio_link`  image, and run it in daemon mode. The container will start automatically when the system boots up.
 
-Then edit the file /root/esp8266_iot_node/config.py with your domain / IP.
+```
+docker ps -l    #To confirm that a container named wio is running right there.
+```
+Then you can attach to the console of the container with:
+```
+docker attach p1
+```
 
-    vim /root/esp8266_iot_node/config.py
+Then edit the file /root/wio/config.py with your domain / IP.
+```
+vim /root/esp8266_iot_node/config.py
+```
 
 Restart the server:
-    
-    supervisorctl stop esp8266
-    supervisorctl start esp8266
-
-Then ctrl+p ctrl+q to quit the console. **Please note that do not use exit to logout the shell, that will cause the container stopped.**
+``` 
+supervisorctl restart esp8266
+```
+Then ctrl+p ctrl+q to quit the console. **Please note that do not use `exit` to logout the shell, that will cause the container stopped.**
 
 If unfortunately you stopped the container, start it again with:
 
     docker start p1
-    docker ps -l
 
 Some public cloud docker container service may have healthy checking functionality, and may assume falsely that the command in this Wio Link container has exit. In this case, please specify the following command as the container `Command` parameter in the GUI/Console provided by this public cloud service:
 
-    python /root/esp8266_iot_node/server.py
+    python /root/wio/server.py
 
 ## 1.4 Tip for backup
 
-The container mounts a point of host system into /root/esp8266_iot_node dir of container. You can locate the volume on the host by utilizing the ‘docker inspect’ command.
+The container mounts a point of host system into /root/wio dir of container. You can locate the volume on the host by utilizing the ‘docker inspect’ command.
 
     docker inspect p1
 
@@ -117,29 +144,37 @@ Download the precompiled toolchain at the url showed at this page: http://arduin
 
 e.g. Ubuntu 12.04 (so as the following steps)
 
-    cd /opt
-    wget http://arduino.esp8266.com/linux64-xtensa-lx106-elf-gb404fb9.tar.gz
-    tar -zxvf linux64-xtensa-lx106-elf-gb404fb9.tar.gz
-    sudo vim /etc/profile
-    #append the following line
-    export PATH=$PATH:/opt/xtensa-lx106-elf/bin
+```shell
+cd /opt
+wget http://arduino.esp8266.com/linux64-xtensa-lx106-elf-gb404fb9.tar.gz
+tar -zxvf linux64-xtensa-lx106-elf-gb404fb9.tar.gz
+sudo vim /etc/profile
+#append the following line
+export PATH=$PATH:/opt/xtensa-lx106-elf/bin
+```
 
 Then save the file, logout and login, test if the PATH is set correctly by inputing:
-    
-    xtensa-lx106-elf-gcc -v
+
+```shell
+xtensa-lx106-elf-gcc -v
+```
 
 ## 2.2 Python modules required
 
-    pip install 'tornado<5'
-    pip install PyJWT
-    pip install pycrypto
-    pip install PyYaml
-    pip install tornado-cors
-    pip install psutil
+```shell
+sudo pip install 'tornado<5'
+sudo pip install PyJWT
+sudo pip install pycrypto
+sudo pip install PyYaml
+sudo pip install tornado-cors
+sudo pip install psutil
+```
 
 note: if you get error that "Python.h" not found, install the python-dev with:
 
-    apt-get install python-dev
+```shell
+sudo apt-get install python-dev
+```
 
 ## 2.3 Clone the repository
 
@@ -161,7 +196,7 @@ Run the scan script to scan all the grove drivers:
     python ./scan_drivers.py
 
 Test building by:
- 
+
     python ./build_firmware.py
 
 Hope you get no errors.
@@ -170,16 +205,20 @@ Hope you get no errors.
 
 Install supervisor by:
 
-    apt-get install supervisor
+```shell
+sudo apt-get install supervisor
+```
 
 Then you need to create a config file for the server process:
 
-    vim /etc/supervisor/conf.d/esp8266_server.conf
+```shell
+vim /etc/supervisor/conf.d/wio_server.conf
+```
 
 ```shell
-[program:esp8266]
-directory=/root/esp8266_iot_node/
-command=python /root/esp8266_iot_node/server.py 
+[program:wio]
+directory=/root/wio/
+command=python /root/wio/server.py
 autorestart=true
 user=root
 redirect_stderr=true
@@ -189,9 +228,11 @@ environment=PATH="/opt/xtensa-lx106-elf/bin:%(ENV_PATH)s"
 ```
 
 Start the process by: 
-  
-    sudo mkdir -p /root/supervisor_log
-    sudo supervisorctl start esp8266
+
+```shell
+sudo mkdir -p /root/supervisor_log
+sudo supervisorctl start wio
+```
 
 ## 2.5 Apache as the front-end portal
 
@@ -209,8 +250,9 @@ Install the firewall and configure the blocking rules:
     ufw enable
     ufw status
     supervisorctl restart esp8266    #the firewall rules take effect only after restart of server.py
-    
-    
+
+
+​    
 # 3. Deploy a Local Lean Data Exchange Server
 
 Imagine such an application scenario: The network between users' and Wio Link server (official) is not so smooth but users' application requires the data exchange fast. The user wants to deploy a local server, but the target machine is not a powerful computer, e.g. Raspberry Pi.
@@ -220,12 +262,12 @@ In this situation, user can deploy a lean data exchange server locally, but stil
 Wio Link connects servers in two channels. One is for OTA, another is for data query and event delivery. The OTA channel is only used when Wio Link's firmware is being updated. In other time, Wio Link uses data exchange channel to communicate with upper application caller.
 
 Before we dive into detailed guide, please notice first that the local lean server will conflict with the full function server because they use the same network port. So if you already deployed a full function server, please don't install lean server at the same machine. 
- 
+
 ## 3.1 How to deploy?
 
 step 1) The python env needs to be ready, and then install the python modules.
 
-    pip install tornado
+    pip install 'tornado<5'
     pip install pycrypto
     pip install tornado-cors
 
