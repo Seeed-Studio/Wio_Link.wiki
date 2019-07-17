@@ -144,7 +144,7 @@ For Linux and Mac users (plus Windows users who have Python installed), please f
 
 1. Download files:
     - Firmware: [user1.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user1.bin) [user2.bin](https://github.com/Seeed-Studio/Wio_Link/raw/master/users_build/local_user_00000000000000000000/user2.bin)
-    - Bootloader binary and other binaries: http://wiki.seeedstudio.com/images/4/4b/Esp8266sdk1.4.1.zip
+    - Bootloader binary and other binaries: https://github.com/SeeedDocument/Wio_Link/blob/master/resource/esp8266sdk1.4.1.zip?raw=true
 2. Unzip files, put all the .bin files in one folder
 3. Install esptool.py. Open your terminal application and execute command - `pip install esptool` (https://github.com/themadinventor/esptool)
 4. Install the driver for CP2102. Download the driver from [here](http://www.silabs.com/products/mcu/pages/usbtouartbridgevcpdrivers.aspx).
