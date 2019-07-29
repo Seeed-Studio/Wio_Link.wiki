@@ -142,14 +142,14 @@ Then you can backup configurations and database.db if necessary.
 
 ## 2.1 ESP8266 cross-compile toolchain
 
-Download the precompiled toolchain at the url showed at this page: http://arduino.esp8266.com/package_esp8266com_index.json
+Download the precompiled toolchain at the url showed at this page: https://arduino.esp8266.com/stable/package_esp8266com_index.json
 
-e.g. Ubuntu 12.04 (so as the following steps)
+e.g. Ubuntu 18.04 (so as the following steps)
 
 ```shell
 cd /opt
-wget http://arduino.esp8266.com/linux64-xtensa-lx106-elf-gb404fb9.tar.gz
-tar -zxvf linux64-xtensa-lx106-elf-gb404fb9.tar.gz
+sudo wget https://github.com/esp8266/Arduino/releases/download/2.3.0/linux64-xtensa-lx106-elf-gb404fb9.tgz
+sudo tar zxvf linux64-xtensa-lx106-elf-gb404fb9.tgz
 sudo vim /etc/profile
 #append the following line
 export PATH=$PATH:/opt/xtensa-lx106-elf/bin
@@ -164,6 +164,7 @@ xtensa-lx106-elf-gcc -v
 ## 2.2 Python modules required
 
 ```shell
+sudo apt install python-pip
 sudo pip install 'tornado<5'
 sudo pip install PyJWT
 sudo pip install pycrypto
