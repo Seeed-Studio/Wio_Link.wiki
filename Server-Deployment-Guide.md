@@ -181,6 +181,8 @@ sudo apt-get install python-dev
 
 ## 2.3 Clone the repository
 
+    cd
+    sudo apt install git
     git clone -b master https://github.com/Seeed-Studio/Wio_Link.git
     cd Wio_Link
     git submodule init
@@ -192,7 +194,7 @@ Test running by:
 
 Hope you get the log like this:
 
-    SQLite version: 3.8.3.1
+    SQLite version: 3.16.2
 
 Run the scan script to scan all the grove drivers:
 
